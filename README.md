@@ -28,7 +28,7 @@ It helps users understand coding concepts, fix errors, build logic, and get inst
 **🚀 How to Run**
 
  - Clone or download the repository:
-git clone https://github.com/your-username/your-repo.git
+git clone https://github.com/tanwanimahek/AI-CodeBuddy
  - Open index.html in any browser
 Start asking questions → instantly get AI responses ✨
 
