@@ -478,6 +478,39 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* copy btn */
+            .copy-btn {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: rgba(126, 111, 255, 0.15);
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid var(--dark-border);
+    backdrop-filter: blur(5px);
+    transition: var(--transition);
+    color: var(--primary);
+    font-size: 1rem;
+    z-index: 10;
+}
+
+.copy-btn:hover {
+    background: rgba(126, 111, 255, 0.25);
+    color: var(--secondary);
+    transform: translateY(-2px);
+}
+            .copy-btn i {
+                color: var(--text-secondary);
+                font-size: 1.1rem;
+            }
+
+            
+
+            .output-container {
+                position: relative;
+            }
     </style>
 </head>
 <body>
@@ -610,6 +643,10 @@
                     </div>
                     
                     <div class="output-container">
+                         <div class="copy-btn" onclick="copyOutput()">
+        <i class="fa-solid fa-copy"></i>
+    </div>
+
                         <div id="outputArea">
                             <p>Welcome to Coding Instructor AI! I'm here to help you with any programming questions you have.</p>
                             <p>Ask me about:</p>
@@ -764,6 +801,22 @@
                 this.classList.add('active');
             });
         });
+
+        function copyOutput() {
+    const text = document.getElementById("outputArea").innerText;
+
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.innerHTML = `<i class="fa-solid fa-check"></i>`;
+        btn.style.color = "#10b981";
+
+        setTimeout(() => {
+            btn.innerHTML = `<i class="fa-solid fa-copy"></i>`;
+            btn.style.color = "var(--primary)";
+        }, 1500);
+    });
+}
+
 
         // Add some example questions for demonstration
         setTimeout(() => {
