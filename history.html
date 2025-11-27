@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - AI CodeBuddy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background:#121826;
+            color:white;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 40px;
+        }
+        .item {
+            background:#1e293b;
+            padding:15px 20px;
+            margin-bottom:12px;
+            border-radius:10px;
+            border:1px solid #2d3749;
+        }
+        h1 {
+            margin-bottom:25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1><i class="fas fa-history"></i> Your History</h1>
+    <div id="historyList"></div>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem("questionHistory")) || [];
+        const container = document.getElementById("historyList");
+
+        if (data.length === 0) {
+            container.innerHTML = "<p>No questions asked yet.</p>";
+        } else {
+            container.innerHTML = data.map(q => `
+                <div class="item">${q}</div>
+            `).join("");
+        }
+    </script>
+
+</body>
+</html>
