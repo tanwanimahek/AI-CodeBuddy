@@ -23,6 +23,26 @@
         h1 {
             margin-bottom:25px;
         }
+
+        #clearBtn {
+            background: #e11d48;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s ease;
+        }
+
+        #clearBtn:hover {
+            background: #be123c;
+        }
+        
     </style>
 </head>
 
@@ -30,6 +50,7 @@
 
     <h1><i class="fas fa-history"></i> Your History</h1>
     <div id="historyList"></div>
+    <button id="clearBtn"><i class="fas fa-trash"></i> Clear History</button>
 
     <script>
         const data = JSON.parse(localStorage.getItem("questionHistory")) || [];
@@ -42,7 +63,14 @@
                 <div class="item">${q}</div>
             `).join("");
         }
+
+        document.getElementById("clearBtn").addEventListener("click", () => {
+            localStorage.removeItem("questionHistory");
+            container.innerHTML = "<p>History cleared.</p>";
+        });
+        
     </script>
 
 </body>
 </html>
+
