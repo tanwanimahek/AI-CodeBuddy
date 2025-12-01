@@ -68,9 +68,16 @@
             localStorage.removeItem("questionHistory");
             container.innerHTML = "<p>History cleared.</p>";
         });
+
+        //for returning back to dashboard after back
+        history.pushState(null, "", location.href);
+        window.onpopstate = function () {
+        window.location.href = "index.html"; 
+        };
         
     </script>
 
 </body>
 </html>
+
 
