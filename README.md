@@ -22,7 +22,7 @@ It helps users understand coding concepts, fix errors, build logic, and get inst
 
 **📂 Project Structure**
 
-     📁 ai-codebuddy/
+     📁 Ai-CodeBuddy/
            │── 📄 index.html   ← contains full UI + CSS + JS + API integration
 
 **🚀 How to Run**
