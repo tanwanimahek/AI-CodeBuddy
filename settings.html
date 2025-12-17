@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CodeBuddy – Settings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto px-6 py-8">
+
+  <h1 class="text-3xl font-bold mb-8">Settings</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+  <!-- Account Settings -->
+  <section class="bg-slate-800 rounded-2xl p-6 mb-6 shadow-lg max-w-xl">
+    <h2 class="text-xl font-semibold mb-4">Account Settings</h2>
+    <div class="grid gap-4">
+      <input class="p-3 rounded-lg bg-slate-700" placeholder="Name" />
+      <input class="p-3 rounded-lg bg-slate-700" placeholder="Email" />
+      <button class="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-lg w-fit">
+        Update Profile
+      </button>
+    </div>
+  </section>
+
+    <!-- Appearance Settings -->
+    <section class="bg-slate-800 rounded-2xl p-6 shadow-lg">
+      <h2 class="text-xl font-semibold mb-4">Appearance</h2>
+      <div class="flex gap-4">
+        <button class="bg-slate-700 px-4 py-2 rounded-lg">Light</button>
+        <button class="bg-indigo-600 px-4 py-2 rounded-lg">Dark</button>
+        <button class="bg-slate-700 px-4 py-2 rounded-lg">System</button>
+      </div>
+    </section>
+
+    <!-- Change Password -->
+  <section class="bg-slate-800 rounded-2xl p-6 shadow-lg max-w-xl">
+    <h2 class="text-xl font-semibold mb-4">Change Password</h2>
+
+    <div class="grid gap-4">
+      <input id="currentPassword" type="password" placeholder="Current Password" class="p-3 rounded-lg bg-slate-700" />
+      <input id="newPassword" type="password" placeholder="New Password" class="p-3 rounded-lg bg-slate-700" />
+      <input id="confirmPassword" type="password" placeholder="Confirm New Password" class="p-3 rounded-lg bg-slate-700" />
+
+      <button onclick="changePassword()" class="bg-red-600 hover:bg-red-500 px-4 py-2 rounded-lg w-fit">
+        Update Password
+      </button>
+
+      <p id="message" class="text-sm mt-2"></p>
+    </div>
+  </section>
+
+    <!-- Notifications -->
+    <section class="bg-slate-800 rounded-2xl p-6 shadow-lg">
+      <h2 class="text-xl font-semibold mb-4">Notifications</h2>
+      <label class="flex items-center gap-3 mb-2">
+        <input type="checkbox" checked /> Email Alerts
+      </label>
+      <label class="flex items-center gap-3">
+        <input type="checkbox" /> Daily Coding Reminder
+      </label>
+    </section>
+
+  </div>
+
+  <script>
+    function changePassword() {
+      const current = document.getElementById('currentPassword').value;
+      const newPass = document.getElementById('newPassword').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      const message = document.getElementById('message');
+
+      message.className = 'text-sm mt-2';
+
+      if (!current || !newPass || !confirm) {
+        message.textContent = 'All fields are required';
+        message.classList.add('text-red-400');
+        return;
+      }
+
+      if (newPass.length < 6) {
+        message.textContent = 'Password must be at least 6 characters';
+        message.classList.add('text-red-400');
+        return;
+      }
+
+      if (newPass !== confirm) {
+        message.textContent = 'New passwords do not match';
+        message.classList.add('text-red-400');
+        return;
+      }
+
+      // Dummy success (replace with backend / Firebase logic)
+      message.textContent = 'Password updated successfully!';
+      message.classList.add('text-green-400');
+
+      document.getElementById('currentPassword').value = '';
+      document.getElementById('newPassword').value = '';
+      document.getElementById('confirmPassword').value = '';
+    }
+  </script>
+
+  </div>
+</body>
+</html>
