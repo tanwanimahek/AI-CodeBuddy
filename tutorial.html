@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tutorials | AI CodeBuddy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b1220;
+    --card: #141c2f;
+    --card-hover: #1a2440;
+    --primary: #7c7cff;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --border: #1f2a44;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 30px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+p.subtitle {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* Search */
+.search-box {
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 15px;
+}
+
+/* Tutorial Grid */
+.tutorials {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    background: var(--card-hover);
+    transform: translateY(-5px);
+}
+
+/* Tags */
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.beginner { background: rgba(34,197,94,0.15); color: #22c55e; }
+.intermediate { background: rgba(234,179,8,0.15); color: #eab308; }
+.advanced { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+/* Progress */
+.progress {
+    height: 6px;
+    background: #1f2937;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 60%;
+    background: linear-gradient(90deg, var(--primary), #5eead4);
+}
+
+/* Button */
+.card button {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    background: var(--primary);
+    color: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Tutorials</h1>
+<p class="subtitle">Learn step-by-step with practical and beginner-friendly tutorials</p>
+
+<div class="search-box">
+    <input type="text" placeholder="Search tutorials..." />
+</div>
+
+<div class="tutorials">
+
+    <div class="card">
+        <span class="tag beginner">Beginner</span>
+        <h3>JavaScript Closures</h3>
+        <p>Understand closures with real-world examples and visual explanation.</p>
+        <div class="progress"><span style="width: 40%"></span></div>
+        <button>Continue</button>
+    </div>
+
+    <div class="card">
+        <span class="tag intermediate">Intermediate</span>
+        <h3>React Hooks</h3>
+        <p>Learn useState, useEffect & custom hooks with clean patterns.</p>
+        <div class="progress"><span style="width: 65%"></span></div>
+        <button>Continue</button>
+    </div>
+
+    <div class="card">
+        <span class="tag beginner">Beginner</span>
+        <h3>Python Decorators</h3>
+        <p>Simplified decorator concepts explained step-by-step.</p>
+        <div class="progress"><span style="width: 20%"></span></div>
+        <button>Start</button>
+    </div>
+
+    <div class="card">
+        <span class="tag advanced">Advanced</span>
+        <h3>Recursion Patterns</h3>
+        <p>Master recursion using visual flow and base-case thinking.</p>
+        <div class="progress"><span style="width: 80%"></span></div>
+        <button>Continue</button>
+    </div>
+
+</div>
+
+</body>
+</html>  
