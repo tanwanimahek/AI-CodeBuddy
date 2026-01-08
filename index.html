@@ -524,18 +524,19 @@
         </div>
         
         <div class="sidebar-menu">
-            <div class="menu-item active" onclick="location.href='index.html'">
+            <div class="menu-item" data-tab="dashboard" onclick="goTo('dashboard','index.html')">
                 <i class="fas fa-home"></i> Dashboard
             </div>
             <a href="history.html" style="text-decoration: none;">
-              <div class="menu-item">
+              <div class="menu-item" data-tab="history" onclick="setActiveTab('history')">
                 <i class="fas fa-history"></i>
                 <span class="menu-text">History</span>
              </div>
             </a>
 
             <a href="tutorial.html" style="text-decoration: none;">
-            <div class="menu-item">
+            <div class="menu-item" data-tab="tutorials" onclick="setActiveTab('tutorials')">
+            <!-- <div class="menu-item" aurrrdata-tab="tutorials" onclick="setActiveTab('tutorials')"> -->
                 <i class="fas fa-book"></i>
                 <span class="menu-text">Tutorials</span>
             </div>
@@ -807,12 +808,12 @@
         });
 
         // Demo functionality for UI elements
-        document.querySelectorAll('.menu-item').forEach(item => {
-            item.addEventListener('click', function() {
-                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
-                this.classList.add('active');
-            });
-        });
+        // document.querySelectorAll('.menu-item').forEach(item => {
+        //     item.addEventListener('click', function() {
+        //         document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+        //         this.classList.add('active');
+        //     });
+        // });
 
         function copyOutput() {
     const text = document.getElementById("outputArea").innerText;
@@ -853,6 +854,27 @@ myInner(); // Logs "I am outside!"</code></pre>
                 <p>In this example, <code>inner()</code> is a closure that "closes over" the <code>outerVar</code> variable.</p>
             `;
         }, 2000);
+
+// ---------- TAB MEMORY SYSTEM ----------
+function setActiveTab(tab) {
+    localStorage.setItem("activeTab", tab);
+}
+
+function goTo(tab, page) {
+    setActiveTab(tab);
+    window.location.href = page;
+}
+
+// Page load hone par correct tab active ho
+const savedTab = localStorage.getItem("activeTab") || "dashboard";
+
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.classList.remove("active");
+    if (item.dataset.tab === savedTab) {
+        item.classList.add("active");
+    }
+});
+
     </script>
 </body>
 </html>
