@@ -70,15 +70,21 @@
         });
 
         //for returning back to dashboard after back
-        history.pushState(null, "", location.href);
-        window.onpopstate = function () {
-        window.location.href = "index.html"; 
-        };
+        window.addEventListener("load", () => {
+        history.replaceState({}, "", location.href);
+        });
+
+        window.addEventListener("popstate", () => {
+        window.location.href = "index.html";
+        });
+
+
         
     </script>
 
 </body>
 </html>
+
 
 
 
