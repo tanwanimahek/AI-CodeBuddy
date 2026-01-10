@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile | AI CodeBuddy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b1220;
+    --panel: #131c2f;
+    --card: #18233a;
+    --border: #223055;
+    --text: #dbe6ff;
+    --muted: #9aa7c7;
+    --accent: #6aa9ff;
+    --accent-soft: rgba(106,169,255,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #0b1220, #0a1020);
+    color: var(--text);
+}
+
+.profile-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Card */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Avatar Upload */
+.avatar-wrapper {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.avatar-wrapper input {
+    display: none;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: 0.3s ease;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-wrapper:hover .avatar {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px rgba(106,169,255,0.35);
+}
+
+.edit-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-info h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.profile-info p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.stat-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+}
+
+.stat-box h3 {
+    font-size: 24px;
+    color: var(--accent);
+}
+
+.stat-box span {
+    margin-top: 6px;
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Skills */
+.skill {
+    margin-bottom: 14px;
+}
+
+.skill span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.progress {
+    width: 100%;
+    height: 8px;
+    background: var(--panel);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.progress div {
+    height: 100%;
+    background: linear-gradient(90deg, #6aa9ff, #8b7bff);
+}
+
+/* Activity */
+.activity-item {
+    font-size: 14px;
+    color: var(--muted);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <!-- Profile Header -->
+    <div class="card profile-header">
+
+        <label class="avatar-wrapper">
+            <input type="file" accept="image/*" onchange="loadAvatar(event)">
+            
+            <div class="avatar" id="avatar">
+                <span id="avatarText">M</span>
+            </div>
+
+            <div class="edit-badge">✎</div>
+        </label>
+
+        <div class="profile-info">
+            <h2>Mahek Tanwani</h2>
+            <p>Frontend Developer • DSA Learner</p>
+            <p>Building skills one problem at a time.</p>
+        </div>
+
+    </div>
+
+    <!-- Stats -->
+    <div class="card stats">
+        <div class="stat-box">
+            <h3>1,248</h3>
+            <span>Problems Solved</span>
+        </div>
+        <div class="stat-box">
+            <h3>14</h3>
+            <span>Day Streak</span>
+        </div>
+        <div class="stat-box">
+            <h3>24</h3>
+            <span>Languages</span>
+        </div>
+    </div>
+
+    <!-- DSA Progress -->
+    <div class="card">
+        <h3 style="margin-bottom:16px;">DSA Progress</h3>
+
+        <div class="skill">
+            <span>Arrays & Strings</span>
+            <div class="progress"><div style="width:85%"></div></div>
+        </div>
+
+        <div class="skill">
+            <span>Recursion</span>
+            <div class="progress"><div style="width:70%"></div></div>
+        </div>
+
+        <div class="skill">
+            <span>Linked Lists</span>
+            <div class="progress"><div style="width:55%"></div></div>
+        </div>
+    </div>
+
+    <!-- Activity -->
+    <div class="card">
+        <h3 style="margin-bottom:14px;">Recent Activity</h3>
+
+        <div class="activity-item">Solved: Count Subarrays with K Odds</div>
+        <div class="activity-item">Viewed: Sliding Window Technique</div>
+        <div class="activity-item">Practiced: Recursion Patterns</div>
+    </div>
+
+</div>
+
+<script>
+function loadAvatar(event) {
+    const avatar = document.getElementById("avatar");
+    const text = document.getElementById("avatarText");
+
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+
+    avatar.innerHTML = "";
+    avatar.appendChild(img);
+}
+</script>
+
+</body>
+</html>
