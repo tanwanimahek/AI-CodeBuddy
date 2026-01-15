@@ -179,7 +179,7 @@ p.subtitle {
 
 </div>
     
-<!-- BASIC JS SEARCH FILTER -->
+
 <script>
 const searchInput = document.getElementById("searchInput");
 const cards = document.querySelectorAll(".card");
@@ -189,23 +189,21 @@ searchInput.addEventListener("keyup", () => {
 
     cards.forEach(card => {
         const title = card.querySelector("h3").innerText.toLowerCase();
-
-        if (title.includes(searchText)) {
-            card.style.display = "block";
-        } else {
-            card.style.display = "none";
-        }
+        card.style.display = title.includes(searchText) ? "block" : "none";
     });
 });
 
-/* ---- BACK → DASHBOARD FIX ---- */
-window.addEventListener("load", () => {
-    history.replaceState({}, "", location.href);
-});
+// jab tutorials page open ho
+sessionStorage.setItem("fromTutorials", "true");
 
+// browser back button handle
 window.addEventListener("popstate", () => {
-    window.location.href = "index.html";
+    if (sessionStorage.getItem("fromTutorials")) {
+        window.location.replace("index.html");
+    }
 });
+</script>
+
 
 </script>
     
