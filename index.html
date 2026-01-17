@@ -860,25 +860,16 @@ myInner(); // Logs "I am outside!"</code></pre>
             `;
         }, 2000);
 
-// ---------- TAB MEMORY SYSTEM ----------
-function setActiveTab(tab) {
-    localStorage.setItem("activeTab", tab);
-}
-
-function goTo(tab, page) {
-    setActiveTab(tab);
-    window.location.href = page;
-}
-
-// Page load hone par correct tab active ho
-const savedTab = localStorage.getItem("activeTab") || "dashboard";
+// Always dashboard active on index.html
+localStorage.setItem("activeTab", "dashboard");
 
 document.querySelectorAll(".menu-item").forEach(item => {
     item.classList.remove("active");
-    if (item.dataset.tab === savedTab) {
+    if (item.dataset.tab === "dashboard") {
         item.classList.add("active");
     }
 });
+
 
     </script>
 </body>
