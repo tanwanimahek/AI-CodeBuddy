@@ -36,7 +36,7 @@ Start asking questions → instantly get AI responses ✨
 
  - "Explain this code like I’m a beginner."
  - "Fix this JavaScript error."
- - "Give me logic for binary search in simple words."
+ - Give me logic for binary search in simple words.
  - Provide 5 DSA questions based on arrays.
 
 **📸 Screenshots**
