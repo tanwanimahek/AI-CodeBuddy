@@ -40,7 +40,7 @@ Start asking questions → instantly get AI responses ✨
 ## 💬 Example Prompts
 
  - Explain this code like I’m a beginner.
- - "Fix this JavaScript error."
+ - "Fix this JavaScript error.
  - Give me logic for binary search in simple words.
  - Provide 5 DSA questions based on arrays.
 
