@@ -58,7 +58,7 @@ At present, the project is single-file based.
 Future improvements may include:
 
  - Modular JS files
- - Basic integration of Backend
+ - Basic integration of  Backend
  - Theme customization
 Contributions & suggestions are always welcome!
 
