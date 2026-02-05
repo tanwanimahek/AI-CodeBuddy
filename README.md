@@ -14,11 +14,11 @@ It helps users understand coding concepts, fix errors, build logic, and get inst
 
 ## 🛠️ Tech Stack
 
- - HTML5 – Structure
- - CSS3 – Styling
- - JavaScript – API handling & logic
- - Google API – Search & support
- - GenAI – Smart, natural responses
+ - HTML5– Structure
+ - CSS3– Styling
+ - JavaScript– API handling & logic
+ - Google API– Search & support
+ - GenAI– Smart, natural responses
 
 ## 📂 Project Structure
 
