@@ -12,7 +12,7 @@ It helps users understand coding concepts, fix errors, build logic, and get inst
  - 🌐 Runs directly in browser, no installation needed
  - 🧠 Beginner-friendly & clean UI
 
-## 🛠️ Tech Stack
+## 🛠️ Tech Stacks
 
  - HTML5– Structure
  - CSS3– Styling
