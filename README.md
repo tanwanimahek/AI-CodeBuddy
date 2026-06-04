@@ -8,7 +8,7 @@ It helps users understand coding concepts, fix errors, build logic, and get inst
  - 🤖 AI-powered coding help using GenAI
  - 🔍 Instant explanations for code, errors, logic building & DSA
  - ⚡ Google API integrated for better accuracy
- - 🖥️ Single-file project — everything inside index.html
+ - 🖥️ Single-file project, everything inside index.html
  - 🌐 Runs directly in browser, no installation needed
  - 🧠 Beginner-friendly & clean UI
 
