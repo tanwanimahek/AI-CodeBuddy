@@ -1,4 +1,4 @@
-## 🔥 AI CodeBuddy - Your Personal AI-Powered Coding Partner!
+## 🔥 AI CodeBuddy - Your Personal AI-Powered Coding Partner!!
 
 AI CodeBuddy is a lightweight and smart coding assistant built using HTML, CSS, and JavaScript, powered by GenAI, and Google API.
 It helps users understand coding concepts, fix errors, build logic, and get instant explanations - all inside a clean, single interface.
