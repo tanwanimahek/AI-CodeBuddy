@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>History | AI CodeBuddy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="theme.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+.history-item {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 14px 18px; margin-bottom: 10px; font-size: 14px; color: var(--text);
+  display: flex; align-items: center; gap: 12px; transition: var(--transition);
+}
+.history-item:hover { border-color: var(--border-hover); background: var(--card-hover); }
+.history-item .num { color: var(--primary); font-weight: 700; font-size: 13px; min-width: 28px; }
+.history-item .q { flex: 1; }
+.search-wrap { position: relative; margin-bottom: 20px; }
+.search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search-wrap input { padding-left: 40px; }
+.empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty i { font-size: 48px; margin-bottom: 16px; opacity: 0.4; display: block; }
+</style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fas fa-robot"></i></div>
+      <div class="logo-text">AI CodeBuddy</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"      class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+      <a href="history.html"    class="nav-item active"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="tutorial.html"   class="nav-item"><i class="fas fa-book"></i><span>Tutorials</span></a>
+      <a href="playground.html" class="nav-item"><i class="fas fa-code"></i><span>Playground</span></a>
+      <a href="settings.html"   class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
+  </aside>
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">History</div>
+        <div class="page-subtitle">All your past coding questions</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
+        <button class="btn btn-danger" onclick="clearHistory()"><i class="fas fa-trash"></i> Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" class="input" id="searchInput" placeholder="Search your questions..." oninput="renderHistory()" />
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const user = JSON.parse(localStorage.getItem('cb_current_user') || 'null');
+if (!user) window.location.href = 'login.html';
+
+function getData() { return JSON.parse(localStorage.getItem('questionHistory') || '[]'); }
+
+function renderHistory() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const data  = getData().filter(q => q.toLowerCase().includes(query));
+  const container = document.getElementById('historyList');
+
+  if (data.length === 0) {
+    container.innerHTML = `<div class="empty"><i class="fas fa-inbox"></i><p>${query ? 'No results found.' : 'No questions asked yet. Go ask something!'}</p></div>`;
+    return;
+  }
+
+  container.innerHTML = data.map((q, i) => `
+    <div class="history-item">
+      <span class="num">#${i + 1}</span>
+      <span class="q">${q}</span>
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  if (!confirm('Clear all history?')) return;
+  localStorage.removeItem('questionHistory');
+  renderHistory();
+}
+
+function exportPDF() {
+  const data = getData();
+  if (data.length === 0) return alert('No history to export.');
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.setFontSize(18);
+  doc.setTextColor(126, 111, 255);
+  doc.text('AI CodeBuddy - Question History', 14, 20);
+
+  doc.setFontSize(10);
+  doc.setTextColor(148, 163, 184);
+  doc.text(`Exported on ${new Date().toLocaleDateString()}`, 14, 28);
+
+  doc.setDrawColor(45, 55, 73);
+  doc.line(14, 32, 196, 32);
+
+  let y = 42;
+  doc.setFontSize(12);
+  doc.setTextColor(226, 232, 240);
+
+  data.forEach((q, i) => {
+    if (y > 270) { doc.addPage(); y = 20; }
+    doc.setTextColor(126, 111, 255);
+    doc.text(`${i + 1}.`, 14, y);
+    doc.setTextColor(226, 232, 240);
+    const lines = doc.splitTextToSize(q, 170);
+    doc.text(lines, 22, y);
+    y += lines.length * 7 + 4;
+  });
+
+  doc.save('codebuddy-history.pdf');
+}
+
+renderHistory();
+</script>
+</body>
+</html>

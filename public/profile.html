@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profile | AI CodeBuddy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="theme.css" />
+<style>
+.profile-header { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+.avatar-wrap { position:relative; cursor:pointer; flex-shrink:0; }
+.avatar-wrap input { display:none; }
+.avatar { width:88px; height:88px; border-radius:50%; background:rgba(126,111,255,0.15); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; color:var(--primary); overflow:hidden; transition:var(--transition); }
+.avatar img { width:100%; height:100%; object-fit:cover; }
+.avatar-wrap:hover .avatar { border-color:var(--primary); box-shadow:0 0 16px rgba(126,111,255,0.3); }
+.edit-badge { position:absolute; bottom:0; right:0; background:var(--card); border:1px solid var(--border); color:var(--primary); width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; }
+.profile-info h2 { font-size:20px; font-weight:700; }
+.profile-info p { font-size:14px; color:var(--muted); margin-top:4px; }
+[contenteditable="true"] { outline:none; background:var(--surface); padding:3px 8px; border-radius:6px; border:1px solid var(--primary); }
+.stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; }
+.skill-row { margin-bottom:14px; }
+.skill-row span { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
+.activity-item { padding:11px 0; border-bottom:1px solid var(--border); font-size:14px; color:var(--muted); display:flex; align-items:center; gap:10px; }
+.activity-item:last-child { border-bottom:none; }
+.activity-item i { color:var(--primary); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon"><i class="fas fa-robot"></i></div><div class="logo-text">AI CodeBuddy</div></div>
+    <nav class="sidebar-nav">
+      <a href="index.html"      class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+      <a href="history.html"    class="nav-item"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="tutorial.html"   class="nav-item"><i class="fas fa-book"></i><span>Tutorials</span></a>
+      <a href="playground.html" class="nav-item"><i class="fas fa-code"></i><span>Playground</span></a>
+      <a href="settings.html"   class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
+  </aside>
+  <main class="main">
+    <div class="page-header">
+      <div><div class="page-title">Profile</div><div class="page-subtitle">Your coding identity</div></div>
+      <button class="btn btn-ghost" id="editBtn" onclick="toggleEdit()"><i class="fas fa-pen"></i> Edit</button>
+    </div>
+
+    <!-- Profile Header -->
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-body">
+        <div class="profile-header">
+          <label class="avatar-wrap">
+            <input type="file" accept="image/*" onchange="loadAvatar(event)" />
+            <div class="avatar" id="avatar"><span id="avatarText">?</span></div>
+            <div class="edit-badge"><i class="fas fa-camera"></i></div>
+          </label>
+          <div class="profile-info">
+            <h2 id="nameField" contenteditable="false">Loading...</h2>
+            <p id="roleField" contenteditable="false">Frontend Developer • DSA Learner</p>
+            <p id="bioField"  contenteditable="false">Building skills one problem at a time.</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <!-- Completion -->
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px">
+          <span>Profile Completion</span><span id="pctText">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-bar-fill" id="pctBar" style="width:0%"></div></div>
+        <p id="pctHint" style="font-size:12px;color:var(--muted);margin-top:8px">Complete your profile to unlock more features 🚀</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-body">
+        <div class="stats-row">
+          <div class="stat-card"><i class="fas fa-code-branch" style="color:var(--primary)"></i><div class="stat-value" id="statQ">0</div><div class="stat-label">Questions Asked</div></div>
+          <div class="stat-card"><i class="fas fa-fire" style="color:var(--warning)"></i><div class="stat-value">14</div><div class="stat-label">Day Streak</div></div>
+          <div class="stat-card"><i class="fas fa-language" style="color:var(--accent)"></i><div class="stat-value">24</div><div class="stat-label">Languages</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DSA Progress -->
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header"><h2><i class="fas fa-chart-line" style="color:var(--success)"></i> DSA Progress</h2></div>
+      <div class="card-body">
+        <div class="skill-row"><span>Arrays & Strings</span><div class="progress-bar"><div class="progress-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><span>Recursion</span><div class="progress-bar"><div class="progress-bar-fill" style="width:70%"></div></div></div>
+        <div class="skill-row"><span>Linked Lists</span><div class="progress-bar"><div class="progress-bar-fill" style="width:55%"></div></div></div>
+        <div class="skill-row"><span>Trees & Graphs</span><div class="progress-bar"><div class="progress-bar-fill" style="width:30%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Activity -->
+    <div class="card">
+      <div class="card-header"><h2><i class="fas fa-clock" style="color:var(--muted)"></i> Recent Activity</h2></div>
+      <div class="card-body" id="activityList">
+        <div class="activity-item"><i class="fas fa-check-circle"></i> Solved: Count Subarrays with K Odds</div>
+        <div class="activity-item"><i class="fas fa-eye"></i> Viewed: Sliding Window Technique</div>
+        <div class="activity-item"><i class="fas fa-dumbbell"></i> Practiced: Recursion Patterns</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const user = JSON.parse(localStorage.getItem('cb_current_user')||'null');
+if (!user) window.location.href='login.html';
+
+// Load user data
+document.getElementById('nameField').innerText = user.name || 'Your Name';
+document.getElementById('avatarText').textContent = (user.name||'?')[0].toUpperCase();
+document.getElementById('statQ').textContent = (JSON.parse(localStorage.getItem('questionHistory')||'[]')).length;
+
+let editing = false;
+function toggleEdit() {
+  editing = !editing;
+  ['nameField','roleField','bioField'].forEach(id => document.getElementById(id).contentEditable = editing);
+  const btn = document.getElementById('editBtn');
+  if (editing) {
+    btn.innerHTML = '<i class="fas fa-save"></i> Save';
+    document.getElementById('nameField').focus();
+  } else {
+    btn.innerHTML = '<i class="fas fa-pen"></i> Edit';
+    const updated = {...user, name: document.getElementById('nameField').innerText};
+    localStorage.setItem('cb_current_user', JSON.stringify(updated));
+  }
+  updateCompletion();
+}
+
+function loadAvatar(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const img = new Image(); img.src = URL.createObjectURL(file);
+  const av = document.getElementById('avatar');
+  av.innerHTML = ''; av.appendChild(img);
+  updateCompletion();
+}
+
+function updateCompletion() {
+  let done = 0;
+  if (document.getElementById('nameField').innerText.trim()) done++;
+  if (document.getElementById('roleField').innerText.trim()) done++;
+  if (document.getElementById('bioField').innerText.trim()) done++;
+  if (document.getElementById('avatar').querySelector('img')) done++;
+  const pct = Math.round(done/4*100);
+  document.getElementById('pctBar').style.width = pct+'%';
+  document.getElementById('pctText').textContent = pct+'%';
+  document.getElementById('pctHint').textContent = pct===100 ? 'Profile complete 🎉' : 'Complete your profile to unlock more features 🚀';
+}
+
+applyTheme(localStorage.getItem('cb_theme')||'dark');
+function applyTheme(m){ document.body.classList.toggle('light',m==='light'); }
+updateCompletion();
+</script>
+</body>
+</html>

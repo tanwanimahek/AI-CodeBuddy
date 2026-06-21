@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard | AI CodeBuddy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="theme.css" />
+<style>
+.dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.span2 { grid-column: span 2; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.topics-list { list-style: none; }
+.topics-list li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; display: flex; align-items: center; gap: 10px; color: var(--text); }
+.topics-list li:last-child { border-bottom: none; }
+.topics-list i { color: var(--primary); font-size: 12px; }
+textarea#questionInput { min-height: 140px; font-size: 15px; }
+.output-wrap { position: relative; }
+#outputArea {
+  min-height: 220px; max-height: 380px; overflow-y: auto;
+  padding: 22px; font-size: 15px; line-height: 1.7;
+  white-space: pre-wrap; word-wrap: break-word;
+}
+#outputArea code { background: var(--bg-deep); color: var(--accent); padding: 2px 8px; border-radius: 5px; font-family: 'Fira Code', monospace; font-size: 14px; }
+#outputArea pre { background: var(--bg-deep); border-radius: 10px; padding: 16px; overflow-x: auto; margin: 10px 0; }
+#outputArea pre code { background: transparent; padding: 0; display: block; }
+#outputArea p { margin-bottom: 14px; }
+.copy-btn {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(126,111,255,0.12); border: 1px solid var(--border);
+  color: var(--primary); border-radius: var(--radius-sm);
+  padding: 7px 10px; cursor: pointer; font-size: 13px; transition: var(--transition);
+}
+.copy-btn:hover { background: rgba(126,111,255,0.25); }
+.loading { text-align: center; padding: 30px; display: none; }
+.instructions-box {
+  background: rgba(126,111,255,0.07);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px; margin-bottom: 20px; font-size: 14px; color: var(--muted);
+}
+@media (max-width: 900px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .span2 { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fas fa-robot"></i></div>
+      <div class="logo-text">AI CodeBuddy</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"      class="nav-item active"><i class="fas fa-home"></i><span>Dashboard</span></a>
+      <a href="history.html"    class="nav-item"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="tutorial.html"   class="nav-item"><i class="fas fa-book"></i><span>Tutorials</span></a>
+      <a href="playground.html" class="nav-item"><i class="fas fa-code"></i><span>Playground</span></a>
+      <a href="settings.html"   class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Dashboard</div>
+        <div class="page-subtitle">Ask anything. Learn everything.</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="themeToggle" onclick="toggleTheme()">
+          <i class="fas fa-moon" id="themeIcon"></i>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <a href="profile.html" class="btn btn-ghost"><i class="fas fa-user"></i><span>Profile</span></a>
+        <button class="btn btn-ghost" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <!-- Stats -->
+      <div class="card">
+        <div class="card-header"><h2><i class="fas fa-chart-bar" style="color:var(--primary)"></i> Your Stats</h2></div>
+        <div class="card-body">
+          <div class="stats-grid">
+            <div class="stat-card"><i class="fas fa-code-branch fa-lg" style="color:var(--primary)"></i><div class="stat-value" id="statQuestions">0</div><div class="stat-label">Questions Asked</div></div>
+            <div class="stat-card"><i class="fas fa-fire fa-lg" style="color:var(--warning)"></i><div class="stat-value">14</div><div class="stat-label">Day Streak</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Topics -->
+      <div class="card">
+        <div class="card-header"><h2><i class="fas fa-fire" style="color:var(--warning)"></i> Popular Topics</h2></div>
+        <div class="card-body">
+          <ul class="topics-list">
+            <li><i class="fas fa-chevron-right"></i> JavaScript Closures</li>
+            <li><i class="fas fa-chevron-right"></i> Python Decorators</li>
+            <li><i class="fas fa-chevron-right"></i> React Hooks</li>
+            <li><i class="fas fa-chevron-right"></i> Recursion Patterns</li>
+            <li><i class="fas fa-chevron-right"></i> Async / Await</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ask -->
+      <div class="card span2">
+        <div class="card-header"><h2><i class="fas fa-question-circle" style="color:var(--accent)"></i> Ask a Coding Question</h2></div>
+        <div class="card-body">
+          <div class="instructions-box"><i class="fas fa-info-circle"></i> Ask any coding question. The AI is a strict coding instructor — off-topic questions will be handled accordingly!</div>
+          <div style="margin-bottom:16px">
+            <label class="form-label"><i class="fas fa-terminal"></i> Your Question</label>
+            <textarea id="questionInput" class="input" placeholder="e.g. Explain binary search in Python, What is a closure in JS?"></textarea>
+          </div>
+          <button class="btn btn-primary" id="askButton" style="width:100%;justify-content:center;padding:14px;font-size:15px">
+            <i class="fas fa-paper-plane"></i> Ask AI CodeBuddy
+          </button>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="card span2">
+        <div class="card-header"><h2><i class="fas fa-graduation-cap" style="color:var(--success)"></i> Instructor's Response</h2></div>
+        <div class="card-body">
+          <div class="loading" id="loadingIndicator">
+            <div class="spinner"></div>
+            <p style="color:var(--muted);font-size:14px">Thinking...</p>
+          </div>
+          <div class="output-wrap">
+            <button class="copy-btn" onclick="copyOutput()"><i class="fas fa-copy"></i></button>
+            <div id="outputArea">
+              <p>Welcome! Ask me a coding question above and I'll explain it step by step.</p>
+              <p>Try: <code>Explain how promises work in JavaScript</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<button id="topBtn">↑</button>
+
+<script>
+// ── Auth guard ─────────────────────────────────────────────
+const user = JSON.parse(localStorage.getItem('cb_current_user') || 'null');
+if (!user) window.location.href = 'login.html';
+
+function logout() {
+  localStorage.removeItem('cb_current_user');
+  window.location.href = 'login.html';
+}
+
+// ── Theme toggle ───────────────────────────────────────────
+function applyTheme(mode) {
+  document.body.classList.toggle('light', mode === 'light');
+  document.getElementById('themeIcon').className  = mode === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+  document.getElementById('themeLabel').textContent = mode === 'light' ? 'Light' : 'Dark';
+  localStorage.setItem('cb_theme', mode);
+}
+function toggleTheme() {
+  const current = localStorage.getItem('cb_theme') || 'dark';
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+applyTheme(localStorage.getItem('cb_theme') || 'dark');
+
+// ── Stats ──────────────────────────────────────────────────
+const history = JSON.parse(localStorage.getItem('questionHistory') || '[]');
+document.getElementById('statQuestions').textContent = history.length;
+
+// ── Ask ────────────────────────────────────────────────────
+const questionInput    = document.getElementById('questionInput');
+const askButton        = document.getElementById('askButton');
+const outputArea       = document.getElementById('outputArea');
+const loadingIndicator = document.getElementById('loadingIndicator');
+
+askButton.addEventListener('click', async () => {
+  const question = questionInput.value.trim();
+  if (!question) {
+    outputArea.innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Please enter a question first!</div>';
+    return;
+  }
+
+  outputArea.innerHTML = '';
+  loadingIndicator.style.display = 'block';
+  askButton.disabled = true;
+
+  let h = JSON.parse(localStorage.getItem('questionHistory') || '[]');
+  h.push(question);
+  localStorage.setItem('questionHistory', JSON.stringify(h));
+  document.getElementById('statQuestions').textContent = h.length;
+
+  try {
+    const response = await fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Server error');
+
+    let text = data.answer;
+    text = text.replace(/(```[\s\S]*?```)/g, m => {
+      const code = m.replace(/```[\w]*\n?/g,'').replace(/```/g,'');
+      return `<pre><code>${code}</code></pre>`;
+    }).replace(/`([^`]+)`/g, '<code>$1</code>');
+
+    outputArea.innerHTML = text.split('\n\n').filter(p=>p.trim()).map(p=>`<p>${p}</p>`).join('');
+  } catch (err) {
+    outputArea.innerHTML = `<div class="alert alert-error"><i class="fas fa-bug"></i> ${err.message}</div>`;
+  } finally {
+    askButton.disabled = false;
+    loadingIndicator.style.display = 'none';
+  }
+});
+
+questionInput.addEventListener('keypress', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); askButton.click(); }
+});
+
+function copyOutput() {
+  navigator.clipboard.writeText(outputArea.innerText).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.innerHTML = '<i class="fas fa-check"></i>';
+    setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i>', 1500);
+  });
+}
+
+// ── Scroll to top ──────────────────────────────────────────
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', () => topBtn.style.display = scrollY > 80 ? 'block' : 'none');
+topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>

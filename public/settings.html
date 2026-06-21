@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings | AI CodeBuddy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="theme.css" />
+<style>
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.settings-grid .card { overflow: visible; }
+.setting-row { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid var(--border); }
+.setting-row:last-child { border-bottom: none; }
+.setting-info h4 { font-size:14px; font-weight:600; margin-bottom:3px; }
+.setting-info p { font-size:12px; color:var(--muted); }
+.theme-btns { display:flex; gap:8px; }
+.theme-btn { padding:8px 16px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface); color:var(--muted); font-size:13px; font-weight:600; cursor:pointer; transition:var(--transition); }
+.theme-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+@media(max-width:800px){ .settings-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon"><i class="fas fa-robot"></i></div><div class="logo-text">AI CodeBuddy</div></div>
+    <nav class="sidebar-nav">
+      <a href="index.html"      class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+      <a href="history.html"    class="nav-item"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="tutorial.html"   class="nav-item"><i class="fas fa-book"></i><span>Tutorials</span></a>
+      <a href="playground.html" class="nav-item"><i class="fas fa-code"></i><span>Playground</span></a>
+      <a href="settings.html"   class="nav-item active"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
+  </aside>
+  <main class="main">
+    <div class="page-header">
+      <div><div class="page-title">Settings</div><div class="page-subtitle">Manage your preferences</div></div>
+    </div>
+    <div class="settings-grid">
+
+      <!-- Account -->
+      <div class="card">
+        <div class="card-header"><h2><i class="fas fa-user" style="color:var(--primary)"></i> Account</h2></div>
+        <div class="card-body">
+          <div style="margin-bottom:14px"><label class="form-label">Name</label><input type="text" class="input" id="settingName" /></div>
+          <div style="margin-bottom:18px"><label class="form-label">Email</label><input type="email" class="input" id="settingEmail" /></div>
+          <button class="btn btn-primary" onclick="saveAccount()"><i class="fas fa-save"></i> Save Changes</button>
+          <div id="accountMsg" style="margin-top:12px;display:none" class="alert"></div>
+        </div>
+      </div>
+
+      <!-- Appearance -->
+      <div class="card">
+        <div class="card-header"><h2><i class="fas fa-palette" style="color:var(--purple)"></i> Appearance</h2></div>
+        <div class="card-body">
+          <div class="setting-row">
+            <div class="setting-info"><h4>Theme</h4><p>Choose your preferred color scheme</p></div>
+            <div class="theme-btns">
+              <button class="theme-btn" id="btnDark"  onclick="setTheme('dark')"><i class="fas fa-moon"></i> Dark</button>
+              <button class="theme-btn" id="btnLight" onclick="setTheme('light')"><i class="fas fa-sun"></i> Light</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="card">
+        <div class="card-header"><h2><i class="fas fa-lock" style="color:var(--warning)"></i> Change Password</h2></div>
+        <div class="card-body">
+          <div style="margin-bottom:12px"><label class="form-label">Current Password</label><input type="password" class="input" id="curPw" /></div>
+          <div style="margin-bottom:12px"><label class="form-label">New Password</label><input type="password" class="input" id="newPw" /></div>
+          <div style="margin-bottom:18px"><label class="form-label">Confirm Password</label><input type="password" class="input" id="conPw" /></div>
+          <button class="btn btn-danger" onclick="changePassword()"><i class="fas fa-key"></i> Update Password</button>
+          <div id="pwMsg" style="margin-top:12px;display:none" class="alert"></div>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="card">
+        <div class="card-header"><h2><i class="fas fa-bell" style="color:var(--accent)"></i> Notifications</h2></div>
+        <div class="card-body">
+          <div class="setting-row">
+            <div class="setting-info"><h4>Email Alerts</h4><p>Get updates via email</p></div>
+            <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><h4>Daily Reminder</h4><p>A daily nudge to keep coding</p></div>
+            <label class="toggle"><input type="checkbox" /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><h4>Achievement Badges</h4><p>Notify when you earn a badge</p></div>
+            <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script>
+const user = JSON.parse(localStorage.getItem('cb_current_user')||'null');
+if (!user) window.location.href='login.html';
+
+document.getElementById('settingName').value  = user.name  || '';
+document.getElementById('settingEmail').value = user.email || '';
+
+function showMsg(id, msg, type) {
+  const el = document.getElementById(id);
+  el.className = `alert alert-${type}`;
+  el.innerHTML = `<i class="fas fa-${type==='error'?'exclamation-circle':'check-circle'}"></i> ${msg}`;
+  el.style.display = 'flex';
+  setTimeout(()=>el.style.display='none', 3000);
+}
+
+function saveAccount() {
+  const name  = document.getElementById('settingName').value.trim();
+  const email = document.getElementById('settingEmail').value.trim();
+  if (!name||!email) return showMsg('accountMsg','Please fill in all fields.','error');
+  const updated = {...user, name, email};
+  localStorage.setItem('cb_current_user', JSON.stringify(updated));
+  const users = JSON.parse(localStorage.getItem('cb_users')||'[]').map(u=>u.email===user.email?updated:u);
+  localStorage.setItem('cb_users', JSON.stringify(users));
+  showMsg('accountMsg','Profile updated!','success');
+}
+
+function changePassword() {
+  const cur = document.getElementById('curPw').value;
+  const nw  = document.getElementById('newPw').value;
+  const con = document.getElementById('conPw').value;
+  if (!cur||!nw||!con) return showMsg('pwMsg','All fields required.','error');
+  if (cur !== user.password) return showMsg('pwMsg','Current password is incorrect.','error');
+  if (nw.length < 6) return showMsg('pwMsg','Password must be at least 6 characters.','error');
+  if (nw !== con) return showMsg('pwMsg','Passwords do not match.','error');
+  const updated = {...user, password: nw};
+  localStorage.setItem('cb_current_user', JSON.stringify(updated));
+  const users = JSON.parse(localStorage.getItem('cb_users')||'[]').map(u=>u.email===user.email?updated:u);
+  localStorage.setItem('cb_users', JSON.stringify(users));
+  showMsg('pwMsg','Password updated!','success');
+  document.getElementById('curPw').value = document.getElementById('newPw').value = document.getElementById('conPw').value = '';
+}
+
+function setTheme(mode) {
+  document.body.classList.toggle('light', mode==='light');
+  localStorage.setItem('cb_theme', mode);
+  document.getElementById('btnDark').classList.toggle('active',  mode==='dark');
+  document.getElementById('btnLight').classList.toggle('active', mode==='light');
+}
+
+const saved = localStorage.getItem('cb_theme')||'dark';
+setTheme(saved);
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sorting Visualizer | AI CodeBuddy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="theme.css" />
+<style>
+.back-link { display:inline-flex; align-items:center; gap:8px; color:var(--muted); text-decoration:none; font-size:14px; margin-bottom:22px; transition:color .2s; }
+.back-link:hover { color:var(--accent); }
+.legend { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:20px; }
+.legend-item { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--muted); }
+.dot { width:12px; height:12px; border-radius:3px; }
+.controls { display:flex; flex-wrap:wrap; gap:14px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 22px; margin-bottom:20px; }
+.control-group { display:flex; flex-direction:column; gap:5px; }
+.control-group label { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+select { background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:var(--radius-sm); padding:8px 12px; font-size:14px; cursor:pointer; outline:none; font-family:Inter,sans-serif; }
+select:focus { border-color:var(--accent); }
+input[type=range] { padding:4px 0; width:120px; accent-color:var(--purple); }
+.range-val { font-size:12px; color:var(--accent); font-weight:700; min-width:24px; text-align:center; }
+.btn-group { display:flex; gap:8px; margin-left:auto; flex-wrap:wrap; }
+.viz-wrapper { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin-bottom:20px; }
+#vizCanvas { display:flex; align-items:flex-end; gap:3px; height:280px; width:100%; overflow:hidden; }
+.bar { flex:1; border-radius:4px 4px 0 0; transition:height .08s ease; min-width:4px; background:#3b5bdb; }
+.bar.comparing { background:var(--warning); }
+.bar.swapping   { background:var(--danger); }
+.bar.sorted     { background:var(--success); }
+.stats-row { display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; }
+.vstat { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 16px; font-size:13px; color:var(--muted); }
+.vstat span { color:var(--accent); font-weight:700; font-size:16px; display:block; }
+#statusMsg { font-size:14px; color:var(--accent); font-weight:600; margin-top:12px; min-height:20px; }
+.complexity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
+.cx-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; }
+.cx-card .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+.cx-card .val { color:var(--accent); font-weight:700; font-size:15px; }
+.desc { font-size:14px; color:var(--muted); line-height:1.65; }
+</style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon"><i class="fas fa-robot"></i></div><div class="logo-text">AI CodeBuddy</div></div>
+    <nav class="sidebar-nav">
+      <a href="index.html"      class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+      <a href="history.html"    class="nav-item"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="tutorial.html"   class="nav-item"><i class="fas fa-book"></i><span>Tutorials</span></a>
+      <a href="playground.html" class="nav-item active"><i class="fas fa-code"></i><span>Playground</span></a>
+      <a href="settings.html"   class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
+  </aside>
+  <main class="main">
+    <a href="playground.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Playground</a>
+    <div class="page-header">
+      <div><div class="page-title">Sorting Visualizer</div><div class="page-subtitle">Watch algorithms work step-by-step in real time</div></div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="dot" style="background:#3b5bdb"></div> Unsorted</div>
+      <div class="legend-item"><div class="dot" style="background:var(--warning)"></div> Comparing</div>
+      <div class="legend-item"><div class="dot" style="background:var(--danger)"></div> Swapping</div>
+      <div class="legend-item"><div class="dot" style="background:var(--success)"></div> Sorted</div>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label>Algorithm</label>
+        <select id="algoSelect">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Array Size</label>
+        <div style="display:flex;align-items:center;gap:6px">
+          <input type="range" id="sizeRange" min="10" max="80" value="40" />
+          <span class="range-val" id="sizeVal">40</span>
+        </div>
+      </div>
+      <div class="control-group">
+        <label>Speed</label>
+        <div style="display:flex;align-items:center;gap:6px">
+          <input type="range" id="speedRange" min="1" max="10" value="5" />
+          <span class="range-val" id="speedVal">5</span>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-ghost" id="generateBtn"><i class="fas fa-random"></i> New Array</button>
+        <button class="btn btn-primary" id="startBtn"><i class="fas fa-play"></i> Start</button>
+        <button class="btn btn-ghost" id="pauseBtn" disabled><i class="fas fa-pause"></i> Pause</button>
+        <button class="btn btn-ghost" id="resetBtn"><i class="fas fa-redo"></i> Reset</button>
+      </div>
+    </div>
+    <div class="viz-wrapper">
+      <div id="vizCanvas"></div>
+      <div class="stats-row">
+        <div class="vstat">Comparisons<span id="cmpCount">0</span></div>
+        <div class="vstat">Swaps<span id="swapCount">0</span></div>
+        <div class="vstat">Array Accesses<span id="accessCount">0</span></div>
+        <div class="vstat">Time<span id="timeElapsed">0.00s</span></div>
+      </div>
+      <div id="statusMsg">Generate an array and press Start!</div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h2 id="algoTitle" style="font-size:17px;font-weight:700;margin-bottom:14px">Bubble Sort</h2>
+        <div class="complexity-grid">
+          <div class="cx-card"><div class="lbl">Best Case</div><div class="val" id="bestCase">O(n)</div></div>
+          <div class="cx-card"><div class="lbl">Average</div><div class="val" id="avgCase">O(n^2)</div></div>
+          <div class="cx-card"><div class="lbl">Worst Case</div><div class="val" id="worstCase">O(n^2)</div></div>
+          <div class="cx-card"><div class="lbl">Space</div><div class="val" id="spaceCase">O(1)</div></div>
+          <div class="cx-card"><div class="lbl">Stable?</div><div class="val" id="stableCase">Yes</div></div>
+        </div>
+        <p class="desc" id="algoDesc">Bubble Sort repeatedly steps through the array, compares adjacent elements, and swaps them if they are in the wrong order. The largest unsorted element bubbles up to its correct position each pass.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const user = JSON.parse(localStorage.getItem('cb_current_user')||'null');
+if (!user) window.location.href='login.html';
+applyTheme(localStorage.getItem('cb_theme')||'dark');
+function applyTheme(m){ document.body.classList.toggle('light',m==='light'); }
+
+let array=[],bars=[],running=false,paused=false,stopFlag=false;
+let comparisons=0,swaps=0,accesses=0,startTime=null,timerInterval=null,resolveResume=null;
+
+const canvas=document.getElementById('vizCanvas'),startBtn=document.getElementById('startBtn'),
+pauseBtn=document.getElementById('pauseBtn'),resetBtn=document.getElementById('resetBtn'),
+generateBtn=document.getElementById('generateBtn'),algoSelect=document.getElementById('algoSelect'),
+sizeRange=document.getElementById('sizeRange'),speedRange=document.getElementById('speedRange'),
+sizeVal=document.getElementById('sizeVal'),speedVal=document.getElementById('speedVal'),
+cmpEl=document.getElementById('cmpCount'),swapEl=document.getElementById('swapCount'),
+accessEl=document.getElementById('accessCount'),timeEl=document.getElementById('timeElapsed'),
+statusMsg=document.getElementById('statusMsg');
+
+const algoInfo={
+  bubble:{title:'Bubble Sort',best:'O(n)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'Yes',desc:'Bubble Sort repeatedly steps through the array, compares adjacent elements, and swaps them if they are in the wrong order. The largest unsorted element bubbles up to its correct position each pass.'},
+  selection:{title:'Selection Sort',best:'O(n^2)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'No',desc:'Selection Sort divides the array into sorted and unsorted regions. It repeatedly finds the minimum element from the unsorted region and places it at the beginning.'},
+  insertion:{title:'Insertion Sort',best:'O(n)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'Yes',desc:'Insertion Sort builds the sorted array one item at a time by picking each element and inserting it into its correct position among the already-sorted elements.'}
+};
+
+function generateArray(){
+  const n=parseInt(sizeRange.value);
+  array=Array.from({length:n},()=>Math.floor(Math.random()*90)+10);
+  renderBars(); resetStats();
+  statusMsg.textContent='Array ready! Press Start to sort.';
+}
+function renderBars(){
+  canvas.innerHTML=''; bars=[];
+  const max=Math.max(...array);
+  array.forEach(v=>{
+    const bar=document.createElement('div');
+    bar.className='bar'; bar.style.height=(v/max*100)+'%';
+    canvas.appendChild(bar); bars.push(bar);
+  });
+}
+function resetStats(){
+  comparisons=swaps=accesses=0;
+  cmpEl.textContent=swapEl.textContent=accessEl.textContent='0';
+  timeEl.textContent='0.00s'; clearInterval(timerInterval); startTime=null;
+}
+function getDelay(){ return Math.round(600/parseInt(speedRange.value)); }
+function sleep(ms){ return new Promise(r=>{ if(stopFlag)r(); else setTimeout(r,ms); }); }
+async function checkPause(){ if(paused&&!stopFlag) await new Promise(r=>{ resolveResume=r; }); }
+function setClass(indices,cls){ indices.forEach(i=>{ if(bars[i]){bars[i].className='bar'; if(cls)bars[i].classList.add(cls);} }); }
+function markSorted(...indices){ indices.forEach(i=>{ if(bars[i])bars[i].classList.add('sorted'); }); }
+function updateBar(i){ const max=Math.max(...array); if(bars[i])bars[i].style.height=(array[i]/max*100)+'%'; }
+
+async function bubbleSort(){
+  const n=array.length;
+  for(let i=0;i<n-1;i++){
+    let swapped=false;
+    for(let j=0;j<n-i-1;j++){
+      if(stopFlag)return; await checkPause();
+      setClass([j,j+1],'comparing');
+      comparisons++;accesses+=2;cmpEl.textContent=comparisons;accessEl.textContent=accesses;
+      await sleep(getDelay());
+      if(array[j]>array[j+1]){
+        setClass([j,j+1],'swapping'); await sleep(getDelay()*0.5);
+        [array[j],array[j+1]]=[array[j+1],array[j]];
+        swaps++;accesses+=2;swapEl.textContent=swaps;accessEl.textContent=accesses;
+        updateBar(j);updateBar(j+1);swapped=true;await sleep(getDelay()*0.5);
+      }
+      setClass([j,j+1],'');
+    }
+    markSorted(n-i-1);if(!swapped)break;
+  }
+  markSorted(0);
+}
+
+async function selectionSort(){
+  const n=array.length;
+  for(let i=0;i<n-1;i++){
+    if(stopFlag)return;
+    let minIdx=i;setClass([i],'comparing');
+    for(let j=i+1;j<n;j++){
+      if(stopFlag)return;await checkPause();
+      setClass([minIdx,j],'comparing');
+      comparisons++;accesses+=2;cmpEl.textContent=comparisons;accessEl.textContent=accesses;
+      await sleep(getDelay());
+      if(array[j]<array[minIdx]){setClass([minIdx],'');minIdx=j;setClass([minIdx],'comparing');}
+      else if(j!==minIdx)setClass([j],'');
+    }
+    if(minIdx!==i){
+      setClass([i,minIdx],'swapping');await sleep(getDelay());
+      [array[i],array[minIdx]]=[array[minIdx],array[i]];
+      swaps++;accesses+=2;swapEl.textContent=swaps;accessEl.textContent=accesses;
+      updateBar(i);updateBar(minIdx);await sleep(getDelay()*0.5);
+    }
+    setClass([i,minIdx],'');markSorted(i);
+  }
+  markSorted(array.length-1);
+}
+
+async function insertionSort(){
+  const n=array.length;markSorted(0);
+  for(let i=1;i<n;i++){
+    if(stopFlag)return;
+    const key=array[i];accesses++;setClass([i],'comparing');await sleep(getDelay());
+    let j=i-1;
+    while(j>=0&&array[j]>key){
+      if(stopFlag)return;await checkPause();
+      setClass([j,j+1],'swapping');
+      comparisons++;accesses+=2;cmpEl.textContent=comparisons;accessEl.textContent=accesses;
+      await sleep(getDelay());
+      array[j+1]=array[j];swaps++;accesses++;swapEl.textContent=swaps;accessEl.textContent=accesses;
+      updateBar(j+1);setClass([j+1],'');j--;await sleep(getDelay()*0.3);
+    }
+    array[j+1]=key;accesses++;updateBar(j+1);
+    for(let k=0;k<=i;k++)markSorted(k);
+  }
+}
+
+async function startSort(){
+  if(!array.length){generateArray();await sleep(200);}
+  running=true;paused=false;stopFlag=false;
+  startBtn.disabled=generateBtn.disabled=algoSelect.disabled=sizeRange.disabled=true;
+  pauseBtn.disabled=false;
+  resetStats();startTime=Date.now();
+  timerInterval=setInterval(()=>timeEl.textContent=((Date.now()-startTime)/1000).toFixed(2)+'s',100);
+  const algo=algoSelect.value;
+  statusMsg.textContent=`Running ${algoInfo[algo].title}...`;
+  if(algo==='bubble')await bubbleSort();
+  else if(algo==='selection')await selectionSort();
+  else await insertionSort();
+  clearInterval(timerInterval);
+  if(!stopFlag){ bars.forEach(b=>b.className='bar sorted'); statusMsg.textContent=`✅ ${algoInfo[algo].title} complete! ${comparisons} comparisons, ${swaps} swaps.`; }
+  running=false;startBtn.disabled=generateBtn.disabled=algoSelect.disabled=sizeRange.disabled=false;
+  pauseBtn.disabled=true;pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause';paused=false;
+}
+
+function pauseResume(){
+  if(!running)return;paused=!paused;
+  if(paused){ pauseBtn.innerHTML='<i class="fas fa-play"></i> Resume';statusMsg.textContent='Paused.'; }
+  else{ pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause';statusMsg.textContent=`Running ${algoInfo[algoSelect.value].title}...`;if(resolveResume){resolveResume();resolveResume=null;} }
+}
+
+function resetSort(){
+  stopFlag=true;if(resolveResume){resolveResume();resolveResume=null;}
+  paused=running=false;clearInterval(timerInterval);
+  startBtn.disabled=generateBtn.disabled=algoSelect.disabled=sizeRange.disabled=false;
+  pauseBtn.disabled=true;pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause';
+  generateArray();statusMsg.textContent='Reset.';
+}
+
+function updateInfo(){
+  const info=algoInfo[algoSelect.value];
+  document.getElementById('algoTitle').textContent=info.title;
+  document.getElementById('bestCase').textContent=info.best;
+  document.getElementById('avgCase').textContent=info.avg;
+  document.getElementById('worstCase').textContent=info.worst;
+  document.getElementById('spaceCase').textContent=info.space;
+  document.getElementById('stableCase').textContent=info.stable;
+  document.getElementById('algoDesc').textContent=info.desc;
+}
+
+startBtn.addEventListener('click',startSort);
+pauseBtn.addEventListener('click',pauseResume);
+resetBtn.addEventListener('click',resetSort);
+generateBtn.addEventListener('click',()=>{ if(!running)generateArray(); });
+algoSelect.addEventListener('change',()=>{ updateInfo();if(!running)generateArray(); });
+sizeRange.addEventListener('input',()=>{ sizeVal.textContent=sizeRange.value;if(!running)generateArray(); });
+speedRange.addEventListener('input',()=>{ speedVal.textContent=speedRange.value; });
+
+updateInfo();generateArray();
+</script>
+</body>
+</html>
