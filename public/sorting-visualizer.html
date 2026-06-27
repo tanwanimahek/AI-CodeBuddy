@@ -6,34 +6,36 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <link rel="stylesheet" href="theme.css" />
 <style>
-.back-link { display:inline-flex; align-items:center; gap:8px; color:var(--muted); text-decoration:none; font-size:14px; margin-bottom:22px; transition:color .2s; }
-.back-link:hover { color:var(--accent); }
-.legend { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:20px; }
-.legend-item { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--muted); }
-.dot { width:12px; height:12px; border-radius:3px; }
-.controls { display:flex; flex-wrap:wrap; gap:14px; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px 22px; margin-bottom:20px; }
-.control-group { display:flex; flex-direction:column; gap:5px; }
-.control-group label { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
-select { background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:var(--radius-sm); padding:8px 12px; font-size:14px; cursor:pointer; outline:none; font-family:Inter,sans-serif; }
-select:focus { border-color:var(--accent); }
-input[type=range] { padding:4px 0; width:120px; accent-color:var(--purple); }
-.range-val { font-size:12px; color:var(--accent); font-weight:700; min-width:24px; text-align:center; }
-.btn-group { display:flex; gap:8px; margin-left:auto; flex-wrap:wrap; }
-.viz-wrapper { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin-bottom:20px; }
-#vizCanvas { display:flex; align-items:flex-end; gap:3px; height:280px; width:100%; overflow:hidden; }
-.bar { flex:1; border-radius:4px 4px 0 0; transition:height .08s ease; min-width:4px; background:#3b5bdb; }
-.bar.comparing { background:var(--warning); }
-.bar.swapping   { background:var(--danger); }
-.bar.sorted     { background:var(--success); }
-.stats-row { display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; }
-.vstat { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 16px; font-size:13px; color:var(--muted); }
-.vstat span { color:var(--accent); font-weight:700; font-size:16px; display:block; }
-#statusMsg { font-size:14px; color:var(--accent); font-weight:600; margin-top:12px; min-height:20px; }
-.complexity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
-.cx-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px; }
-.cx-card .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
-.cx-card .val { color:var(--accent); font-weight:700; font-size:15px; }
-.desc { font-size:14px; color:var(--muted); line-height:1.65; }
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:22px;transition:color .2s}
+.back-link:hover{color:var(--accent)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.dot{width:12px;height:12px;border-radius:3px}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:20px}
+.control-group{display:flex;flex-direction:column;gap:5px}
+.control-group label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+select{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:8px 12px;font-size:14px;cursor:pointer;outline:none;font-family:Inter,sans-serif}
+select:focus{border-color:var(--accent)}
+input[type=range]{padding:4px 0;width:120px;accent-color:var(--purple)}
+.range-val{font-size:12px;color:var(--accent);font-weight:700;min-width:24px;text-align:center}
+.btn-group{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.viz-wrapper{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:20px}
+#vizCanvas{display:flex;align-items:flex-end;gap:2px;height:280px;width:100%;overflow:hidden}
+.bar{flex:1;border-radius:4px 4px 0 0;transition:height .08s ease;min-width:3px;background:#3b5bdb}
+.bar.comparing{background:var(--warning)}
+.bar.swapping{background:var(--danger)}
+.bar.sorted{background:var(--success)}
+.bar.pivot{background:#a78bfa}
+.bar.merging{background:#7dd3fc}
+.stats-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+.vstat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 16px;font-size:13px;color:var(--muted)}
+.vstat span{color:var(--accent);font-weight:700;font-size:16px;display:block}
+#statusMsg{font-size:14px;color:var(--accent);font-weight:600;margin-top:12px;min-height:20px}
+.complexity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.cx-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px}
+.cx-card .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.cx-card .val{color:var(--accent);font-weight:700;font-size:15px}
+.desc{font-size:14px;color:var(--muted);line-height:1.65}
 </style>
 </head>
 <body>
@@ -52,14 +54,20 @@ input[type=range] { padding:4px 0; width:120px; accent-color:var(--purple); }
   <main class="main">
     <a href="playground.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Playground</a>
     <div class="page-header">
-      <div><div class="page-title">Sorting Visualizer</div><div class="page-subtitle">Watch algorithms work step-by-step in real time</div></div>
+      <div><div class="page-title">Sorting Visualizer</div><div class="page-subtitle">Watch 5 algorithms work step-by-step in real time</div></div>
     </div>
+
+    <!-- Legend -->
     <div class="legend">
       <div class="legend-item"><div class="dot" style="background:#3b5bdb"></div> Unsorted</div>
       <div class="legend-item"><div class="dot" style="background:var(--warning)"></div> Comparing</div>
       <div class="legend-item"><div class="dot" style="background:var(--danger)"></div> Swapping</div>
+      <div class="legend-item"><div class="dot" style="background:#a78bfa"></div> Pivot</div>
+      <div class="legend-item"><div class="dot" style="background:#7dd3fc"></div> Merging</div>
       <div class="legend-item"><div class="dot" style="background:var(--success)"></div> Sorted</div>
     </div>
+
+    <!-- Controls -->
     <div class="controls">
       <div class="control-group">
         <label>Algorithm</label>
@@ -67,6 +75,8 @@ input[type=range] { padding:4px 0; width:120px; accent-color:var(--purple); }
           <option value="bubble">Bubble Sort</option>
           <option value="selection">Selection Sort</option>
           <option value="insertion">Insertion Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
         </select>
       </div>
       <div class="control-group">
@@ -90,6 +100,8 @@ input[type=range] { padding:4px 0; width:120px; accent-color:var(--purple); }
         <button class="btn btn-ghost" id="resetBtn"><i class="fas fa-redo"></i> Reset</button>
       </div>
     </div>
+
+    <!-- Visualizer -->
     <div class="viz-wrapper">
       <div id="vizCanvas"></div>
       <div class="stats-row">
@@ -100,6 +112,8 @@ input[type=range] { padding:4px 0; width:120px; accent-color:var(--purple); }
       </div>
       <div id="statusMsg">Generate an array and press Start!</div>
     </div>
+
+    <!-- Info Panel -->
     <div class="card">
       <div class="card-body">
         <h2 id="algoTitle" style="font-size:17px;font-weight:700;margin-bottom:14px">Bubble Sort</h2>
@@ -110,41 +124,55 @@ input[type=range] { padding:4px 0; width:120px; accent-color:var(--purple); }
           <div class="cx-card"><div class="lbl">Space</div><div class="val" id="spaceCase">O(1)</div></div>
           <div class="cx-card"><div class="lbl">Stable?</div><div class="val" id="stableCase">Yes</div></div>
         </div>
-        <p class="desc" id="algoDesc">Bubble Sort repeatedly steps through the array, compares adjacent elements, and swaps them if they are in the wrong order. The largest unsorted element bubbles up to its correct position each pass.</p>
+        <p class="desc" id="algoDesc"></p>
       </div>
     </div>
   </main>
 </div>
+
 <script>
 const user = JSON.parse(localStorage.getItem('cb_current_user')||'null');
 if (!user) window.location.href='login.html';
 applyTheme(localStorage.getItem('cb_theme')||'dark');
 function applyTheme(m){ document.body.classList.toggle('light',m==='light'); }
 
+// ── State ──────────────────────────────────────────────────
 let array=[],bars=[],running=false,paused=false,stopFlag=false;
 let comparisons=0,swaps=0,accesses=0,startTime=null,timerInterval=null,resolveResume=null;
 
-const canvas=document.getElementById('vizCanvas'),startBtn=document.getElementById('startBtn'),
-pauseBtn=document.getElementById('pauseBtn'),resetBtn=document.getElementById('resetBtn'),
-generateBtn=document.getElementById('generateBtn'),algoSelect=document.getElementById('algoSelect'),
-sizeRange=document.getElementById('sizeRange'),speedRange=document.getElementById('speedRange'),
-sizeVal=document.getElementById('sizeVal'),speedVal=document.getElementById('speedVal'),
-cmpEl=document.getElementById('cmpCount'),swapEl=document.getElementById('swapCount'),
-accessEl=document.getElementById('accessCount'),timeEl=document.getElementById('timeElapsed'),
-statusMsg=document.getElementById('statusMsg');
+// ── DOM ────────────────────────────────────────────────────
+const canvas=document.getElementById('vizCanvas');
+const startBtn=document.getElementById('startBtn'),pauseBtn=document.getElementById('pauseBtn');
+const resetBtn=document.getElementById('resetBtn'),generateBtn=document.getElementById('generateBtn');
+const algoSelect=document.getElementById('algoSelect');
+const sizeRange=document.getElementById('sizeRange'),speedRange=document.getElementById('speedRange');
+const sizeVal=document.getElementById('sizeVal'),speedVal=document.getElementById('speedVal');
+const cmpEl=document.getElementById('cmpCount'),swapEl=document.getElementById('swapCount');
+const accessEl=document.getElementById('accessCount'),timeEl=document.getElementById('timeElapsed');
+const statusMsg=document.getElementById('statusMsg');
 
+// ── Algorithm Info ─────────────────────────────────────────
 const algoInfo={
-  bubble:{title:'Bubble Sort',best:'O(n)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'Yes',desc:'Bubble Sort repeatedly steps through the array, compares adjacent elements, and swaps them if they are in the wrong order. The largest unsorted element bubbles up to its correct position each pass.'},
-  selection:{title:'Selection Sort',best:'O(n^2)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'No',desc:'Selection Sort divides the array into sorted and unsorted regions. It repeatedly finds the minimum element from the unsorted region and places it at the beginning.'},
-  insertion:{title:'Insertion Sort',best:'O(n)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'Yes',desc:'Insertion Sort builds the sorted array one item at a time by picking each element and inserting it into its correct position among the already-sorted elements.'}
+  bubble:{title:'Bubble Sort',best:'O(n)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'Yes',
+    desc:'Bubble Sort repeatedly steps through the array, compares adjacent elements, and swaps them if they are in the wrong order. The largest unsorted element bubbles up to its correct position each pass. Simple but inefficient for large datasets.'},
+  selection:{title:'Selection Sort',best:'O(n^2)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'No',
+    desc:'Selection Sort divides the array into sorted and unsorted regions. It repeatedly finds the minimum element from the unsorted region and places it at the beginning. Always performs O(n^2) comparisons regardless of input.'},
+  insertion:{title:'Insertion Sort',best:'O(n)',avg:'O(n^2)',worst:'O(n^2)',space:'O(1)',stable:'Yes',
+    desc:'Insertion Sort builds the sorted array one item at a time. It picks each element and inserts it into its correct position among already-sorted elements — like sorting playing cards in your hand. Very efficient for small or nearly sorted arrays.'},
+  merge:{title:'Merge Sort',best:'O(n log n)',avg:'O(n log n)',worst:'O(n log n)',space:'O(n)',stable:'Yes',
+    desc:'Merge Sort uses the divide and conquer strategy. It recursively splits the array in half, sorts each half, then merges them back together. Guaranteed O(n log n) in all cases making it very predictable. The tradeoff is O(n) extra space needed for merging.'},
+  quick:{title:'Quick Sort',best:'O(n log n)',avg:'O(n log n)',worst:'O(n^2)',space:'O(log n)',stable:'No',
+    desc:'Quick Sort picks a pivot element and partitions the array so all elements less than the pivot come before it and all greater elements after. It then recursively sorts the two partitions. Fastest in practice for most inputs due to cache efficiency, but worst case is O(n^2) with bad pivot choices.'}
 };
 
+// ── Core Helpers ───────────────────────────────────────────
 function generateArray(){
   const n=parseInt(sizeRange.value);
   array=Array.from({length:n},()=>Math.floor(Math.random()*90)+10);
   renderBars(); resetStats();
   statusMsg.textContent='Array ready! Press Start to sort.';
 }
+
 function renderBars(){
   canvas.innerHTML=''; bars=[];
   const max=Math.max(...array);
@@ -154,113 +182,249 @@ function renderBars(){
     canvas.appendChild(bar); bars.push(bar);
   });
 }
+
 function resetStats(){
   comparisons=swaps=accesses=0;
   cmpEl.textContent=swapEl.textContent=accessEl.textContent='0';
   timeEl.textContent='0.00s'; clearInterval(timerInterval); startTime=null;
 }
-function getDelay(){ return Math.round(600/parseInt(speedRange.value)); }
-function sleep(ms){ return new Promise(r=>{ if(stopFlag)r(); else setTimeout(r,ms); }); }
-async function checkPause(){ if(paused&&!stopFlag) await new Promise(r=>{ resolveResume=r; }); }
-function setClass(indices,cls){ indices.forEach(i=>{ if(bars[i]){bars[i].className='bar'; if(cls)bars[i].classList.add(cls);} }); }
-function markSorted(...indices){ indices.forEach(i=>{ if(bars[i])bars[i].classList.add('sorted'); }); }
-function updateBar(i){ const max=Math.max(...array); if(bars[i])bars[i].style.height=(array[i]/max*100)+'%'; }
 
+function getDelay(){ return Math.round(600/parseInt(speedRange.value)); }
+
+function sleep(ms){
+  return new Promise(r=>{ if(stopFlag)r(); else setTimeout(r,ms); });
+}
+
+async function checkPause(){
+  if(paused&&!stopFlag) await new Promise(r=>{ resolveResume=r; });
+}
+
+function setClass(indices,cls){
+  indices.forEach(i=>{ if(bars[i]){bars[i].className='bar'; if(cls)bars[i].classList.add(cls);} });
+}
+
+function markSorted(...indices){
+  indices.forEach(i=>{ if(bars[i])bars[i].classList.add('sorted'); });
+}
+
+function updateBar(i){
+  const max=Math.max(...array);
+  if(bars[i])bars[i].style.height=(array[i]/max*100)+'%';
+}
+
+function incCmp(){ comparisons++; cmpEl.textContent=comparisons; }
+function incSwap(){ swaps++; swapEl.textContent=swaps; }
+function incAccess(n=1){ accesses+=n; accessEl.textContent=accesses; }
+
+// ── Bubble Sort ────────────────────────────────────────────
 async function bubbleSort(){
   const n=array.length;
   for(let i=0;i<n-1;i++){
     let swapped=false;
     for(let j=0;j<n-i-1;j++){
       if(stopFlag)return; await checkPause();
-      setClass([j,j+1],'comparing');
-      comparisons++;accesses+=2;cmpEl.textContent=comparisons;accessEl.textContent=accesses;
+      setClass([j,j+1],'comparing'); incCmp(); incAccess(2);
       await sleep(getDelay());
       if(array[j]>array[j+1]){
         setClass([j,j+1],'swapping'); await sleep(getDelay()*0.5);
         [array[j],array[j+1]]=[array[j+1],array[j]];
-        swaps++;accesses+=2;swapEl.textContent=swaps;accessEl.textContent=accesses;
-        updateBar(j);updateBar(j+1);swapped=true;await sleep(getDelay()*0.5);
+        incSwap(); incAccess(2); updateBar(j); updateBar(j+1); swapped=true;
+        await sleep(getDelay()*0.5);
       }
       setClass([j,j+1],'');
     }
-    markSorted(n-i-1);if(!swapped)break;
+    markSorted(n-i-1); if(!swapped)break;
   }
   markSorted(0);
 }
 
+// ── Selection Sort ─────────────────────────────────────────
 async function selectionSort(){
   const n=array.length;
   for(let i=0;i<n-1;i++){
     if(stopFlag)return;
-    let minIdx=i;setClass([i],'comparing');
+    let minIdx=i; setClass([i],'comparing');
     for(let j=i+1;j<n;j++){
-      if(stopFlag)return;await checkPause();
-      setClass([minIdx,j],'comparing');
-      comparisons++;accesses+=2;cmpEl.textContent=comparisons;accessEl.textContent=accesses;
+      if(stopFlag)return; await checkPause();
+      setClass([minIdx,j],'comparing'); incCmp(); incAccess(2);
       await sleep(getDelay());
-      if(array[j]<array[minIdx]){setClass([minIdx],'');minIdx=j;setClass([minIdx],'comparing');}
-      else if(j!==minIdx)setClass([j],'');
+      if(array[j]<array[minIdx]){ setClass([minIdx],''); minIdx=j; setClass([minIdx],'comparing'); }
+      else if(j!==minIdx) setClass([j],'');
     }
     if(minIdx!==i){
-      setClass([i,minIdx],'swapping');await sleep(getDelay());
+      setClass([i,minIdx],'swapping'); await sleep(getDelay());
       [array[i],array[minIdx]]=[array[minIdx],array[i]];
-      swaps++;accesses+=2;swapEl.textContent=swaps;accessEl.textContent=accesses;
-      updateBar(i);updateBar(minIdx);await sleep(getDelay()*0.5);
+      incSwap(); incAccess(2); updateBar(i); updateBar(minIdx);
+      await sleep(getDelay()*0.5);
     }
-    setClass([i,minIdx],'');markSorted(i);
+    setClass([i,minIdx],''); markSorted(i);
   }
   markSorted(array.length-1);
 }
 
+// ── Insertion Sort ─────────────────────────────────────────
 async function insertionSort(){
-  const n=array.length;markSorted(0);
+  const n=array.length; markSorted(0);
   for(let i=1;i<n;i++){
     if(stopFlag)return;
-    const key=array[i];accesses++;setClass([i],'comparing');await sleep(getDelay());
+    const key=array[i]; incAccess();
+    setClass([i],'comparing'); await sleep(getDelay());
     let j=i-1;
     while(j>=0&&array[j]>key){
-      if(stopFlag)return;await checkPause();
-      setClass([j,j+1],'swapping');
-      comparisons++;accesses+=2;cmpEl.textContent=comparisons;accessEl.textContent=accesses;
+      if(stopFlag)return; await checkPause();
+      setClass([j,j+1],'swapping'); incCmp(); incAccess(2);
       await sleep(getDelay());
-      array[j+1]=array[j];swaps++;accesses++;swapEl.textContent=swaps;accessEl.textContent=accesses;
-      updateBar(j+1);setClass([j+1],'');j--;await sleep(getDelay()*0.3);
+      array[j+1]=array[j]; incSwap(); incAccess();
+      updateBar(j+1); setClass([j+1],''); j--;
+      await sleep(getDelay()*0.3);
     }
-    array[j+1]=key;accesses++;updateBar(j+1);
-    for(let k=0;k<=i;k++)markSorted(k);
+    array[j+1]=key; incAccess(); updateBar(j+1);
+    for(let k=0;k<=i;k++) markSorted(k);
   }
 }
 
+// ── Merge Sort ─────────────────────────────────────────────
+async function mergeSort(){
+  await mergeSortHelper(0, array.length-1);
+  if(!stopFlag) for(let i=0;i<bars.length;i++) markSorted(i);
+}
+
+async function mergeSortHelper(l, r){
+  if(stopFlag||l>=r) return;
+  const mid=Math.floor((l+r)/2);
+  await mergeSortHelper(l,mid);
+  await mergeSortHelper(mid+1,r);
+  await merge(l,mid,r);
+}
+
+async function merge(l,mid,r){
+  const left=array.slice(l,mid+1);
+  const right=array.slice(mid+1,r+1);
+  incAccess(right.length+left.length);
+
+  let i=0,j=0,k=l;
+  while(i<left.length&&j<right.length){
+    if(stopFlag)return;
+    await checkPause();
+    setClass([k],'merging'); incCmp(); incAccess(2);
+    await sleep(getDelay());
+    if(left[i]<=right[j]){ array[k]=left[i]; i++; }
+    else{ array[k]=right[j]; j++; incSwap(); }
+    updateBar(k); incAccess();
+    setClass([k],''); k++;
+  }
+  while(i<left.length){
+    if(stopFlag)return;
+    setClass([k],'merging'); await sleep(getDelay()*0.5);
+    array[k]=left[i]; updateBar(k); incAccess();
+    setClass([k],''); i++; k++;
+  }
+  while(j<right.length){
+    if(stopFlag)return;
+    setClass([k],'merging'); await sleep(getDelay()*0.5);
+    array[k]=right[j]; updateBar(k); incAccess();
+    setClass([k],''); j++; k++;
+  }
+}
+
+// ── Quick Sort ─────────────────────────────────────────────
+async function quickSort(){
+  await quickSortHelper(0, array.length-1);
+  if(!stopFlag) for(let i=0;i<bars.length;i++) markSorted(i);
+}
+
+async function quickSortHelper(low, high){
+  if(stopFlag||low>=high) return;
+  const pi=await partition(low,high);
+  if(stopFlag)return;
+  await quickSortHelper(low,pi-1);
+  await quickSortHelper(pi+1,high);
+}
+
+async function partition(low,high){
+  const pivot=array[high];
+  incAccess();
+  if(bars[high]) bars[high].classList.add('pivot');
+  let i=low-1;
+
+  for(let j=low;j<high;j++){
+    if(stopFlag)return low;
+    await checkPause();
+    setClass([j],'comparing'); incCmp(); incAccess();
+    await sleep(getDelay());
+
+    if(array[j]<=pivot){
+      i++;
+      if(i!==j){
+        setClass([i,j],'swapping'); await sleep(getDelay()*0.5);
+        [array[i],array[j]]=[array[j],array[i]];
+        incSwap(); incAccess(2); updateBar(i); updateBar(j);
+        await sleep(getDelay()*0.5);
+      }
+      setClass([i,j],'');
+    } else {
+      setClass([j],'');
+    }
+  }
+
+  // place pivot
+  if(bars[high]) bars[high].className='bar';
+  if(i+1!==high){
+    setClass([i+1,high],'swapping'); await sleep(getDelay()*0.5);
+    [array[i+1],array[high]]=[array[high],array[i+1]];
+    incSwap(); incAccess(2); updateBar(i+1); updateBar(high);
+    await sleep(getDelay()*0.5);
+  }
+  setClass([i+1,high],'');
+  markSorted(i+1);
+  return i+1;
+}
+
+// ── Controls ───────────────────────────────────────────────
 async function startSort(){
-  if(!array.length){generateArray();await sleep(200);}
-  running=true;paused=false;stopFlag=false;
+  if(!array.length){ generateArray(); await sleep(200); }
+  running=true; paused=false; stopFlag=false;
   startBtn.disabled=generateBtn.disabled=algoSelect.disabled=sizeRange.disabled=true;
   pauseBtn.disabled=false;
-  resetStats();startTime=Date.now();
+  resetStats(); startTime=Date.now();
   timerInterval=setInterval(()=>timeEl.textContent=((Date.now()-startTime)/1000).toFixed(2)+'s',100);
   const algo=algoSelect.value;
   statusMsg.textContent=`Running ${algoInfo[algo].title}...`;
-  if(algo==='bubble')await bubbleSort();
-  else if(algo==='selection')await selectionSort();
-  else await insertionSort();
+
+  if(algo==='bubble')         await bubbleSort();
+  else if(algo==='selection') await selectionSort();
+  else if(algo==='insertion') await insertionSort();
+  else if(algo==='merge')     await mergeSort();
+  else if(algo==='quick')     await quickSort();
+
   clearInterval(timerInterval);
-  if(!stopFlag){ bars.forEach(b=>b.className='bar sorted'); statusMsg.textContent=`✅ ${algoInfo[algo].title} complete! ${comparisons} comparisons, ${swaps} swaps.`; }
-  running=false;startBtn.disabled=generateBtn.disabled=algoSelect.disabled=sizeRange.disabled=false;
-  pauseBtn.disabled=true;pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause';paused=false;
+  if(!stopFlag){
+    bars.forEach(b=>b.className='bar sorted');
+    statusMsg.textContent=`✅ ${algoInfo[algo].title} complete! ${comparisons} comparisons, ${swaps} swaps.`;
+  }
+  running=false;
+  startBtn.disabled=generateBtn.disabled=algoSelect.disabled=sizeRange.disabled=false;
+  pauseBtn.disabled=true; pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause'; paused=false;
 }
 
 function pauseResume(){
-  if(!running)return;paused=!paused;
-  if(paused){ pauseBtn.innerHTML='<i class="fas fa-play"></i> Resume';statusMsg.textContent='Paused.'; }
-  else{ pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause';statusMsg.textContent=`Running ${algoInfo[algoSelect.value].title}...`;if(resolveResume){resolveResume();resolveResume=null;} }
+  if(!running)return; paused=!paused;
+  if(paused){
+    pauseBtn.innerHTML='<i class="fas fa-play"></i> Resume';
+    statusMsg.textContent='⏸ Paused. Click Resume to continue.';
+  } else {
+    pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause';
+    statusMsg.textContent=`Running ${algoInfo[algoSelect.value].title}...`;
+    if(resolveResume){ resolveResume(); resolveResume=null; }
+  }
 }
 
 function resetSort(){
-  stopFlag=true;if(resolveResume){resolveResume();resolveResume=null;}
-  paused=running=false;clearInterval(timerInterval);
+  stopFlag=true; if(resolveResume){ resolveResume(); resolveResume=null; }
+  paused=running=false; clearInterval(timerInterval);
   startBtn.disabled=generateBtn.disabled=algoSelect.disabled=sizeRange.disabled=false;
-  pauseBtn.disabled=true;pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause';
-  generateArray();statusMsg.textContent='Reset.';
+  pauseBtn.disabled=true; pauseBtn.innerHTML='<i class="fas fa-pause"></i> Pause';
+  generateArray(); statusMsg.textContent='Reset. Press Start to sort.';
 }
 
 function updateInfo(){
@@ -278,11 +442,11 @@ startBtn.addEventListener('click',startSort);
 pauseBtn.addEventListener('click',pauseResume);
 resetBtn.addEventListener('click',resetSort);
 generateBtn.addEventListener('click',()=>{ if(!running)generateArray(); });
-algoSelect.addEventListener('change',()=>{ updateInfo();if(!running)generateArray(); });
-sizeRange.addEventListener('input',()=>{ sizeVal.textContent=sizeRange.value;if(!running)generateArray(); });
+algoSelect.addEventListener('change',()=>{ updateInfo(); if(!running)generateArray(); });
+sizeRange.addEventListener('input',()=>{ sizeVal.textContent=sizeRange.value; if(!running)generateArray(); });
 speedRange.addEventListener('input',()=>{ speedVal.textContent=speedRange.value; });
 
-updateInfo();generateArray();
+updateInfo(); generateArray();
 </script>
 </body>
 </html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stack Playground | AI CodeBuddy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="theme.css" />
+<style>
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:22px;transition:color .2s}
+.back-link:hover{color:var(--accent)}
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.pg-grid{grid-template-columns:1fr}}
+
+/* Stack Visual */
+.stack-wrap{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;min-height:420px;display:flex;flex-direction:column;
+}
+.stack-label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.stack-visual{
+  flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-start;
+  gap:6px;padding:12px;background:var(--surface);border-radius:var(--radius-sm);
+  border:1px solid var(--border);min-height:300px;position:relative;overflow:hidden;
+}
+.stack-empty{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:13px;flex-direction:column;gap:8px;
+}
+.stack-empty i{font-size:32px;opacity:0.3}
+.stack-item{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;border-radius:var(--radius-sm);padding:12px 16px;
+  font-size:14px;font-weight:600;display:flex;align-items:center;
+  justify-content:space-between;position:relative;
+  animation:slideIn .3s ease;
+  box-shadow:0 4px 12px rgba(126,111,255,0.25);
+}
+.stack-item.top{
+  background:linear-gradient(135deg,var(--purple),var(--accent));
+  box-shadow:0 4px 16px rgba(167,139,250,0.35);
+}
+.stack-item.popping{animation:slideOut .3s ease forwards}
+.stack-item .idx{font-size:11px;opacity:0.7}
+@keyframes slideIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(60px)}}
+
+.top-pointer{
+  display:flex;align-items:center;gap:8px;margin-top:10px;
+  font-size:13px;color:var(--accent);font-weight:600;
+}
+.top-pointer i{color:var(--purple)}
+
+/* Controls Panel */
+.controls-panel{display:flex;flex-direction:column;gap:16px}
+.op-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.op-card h3{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.op-card h3 i{color:var(--primary)}
+.input-row{display:flex;gap:10px}
+.input-row .input{flex:1}
+
+/* Stats */
+.stack-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.sstat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.sstat .val{font-size:20px;font-weight:800;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sstat .lbl{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Log */
+.log-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-top:20px}
+.log-wrap h3{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.log-list{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.log-item{font-size:13px;padding:8px 12px;border-radius:var(--radius-sm);display:flex;align-items:center;gap:8px}
+.log-push{background:rgba(16,185,129,0.1);color:var(--success);border-left:3px solid var(--success)}
+.log-pop{background:rgba(239,68,68,0.1);color:var(--danger);border-left:3px solid var(--danger)}
+.log-peek{background:rgba(125,211,252,0.1);color:var(--accent);border-left:3px solid var(--accent)}
+.log-clear{background:rgba(245,158,11,0.1);color:var(--warning);border-left:3px solid var(--warning)}
+.log-error{background:rgba(239,68,68,0.08);color:var(--muted);border-left:3px solid var(--border)}
+
+/* Info */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px}
+.info-card .op{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.info-card .cx{font-size:12px;color:var(--muted)}
+.info-card .desc{font-size:13px;color:var(--text);margin-top:6px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon"><i class="fas fa-robot"></i></div><div class="logo-text">AI CodeBuddy</div></div>
+    <nav class="sidebar-nav">
+      <a href="index.html"      class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
+      <a href="history.html"    class="nav-item"><i class="fas fa-history"></i><span>History</span></a>
+      <a href="tutorial.html"   class="nav-item"><i class="fas fa-book"></i><span>Tutorials</span></a>
+      <a href="playground.html" class="nav-item active"><i class="fas fa-code"></i><span>Playground</span></a>
+      <a href="settings.html"   class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
+  </aside>
+
+  <main class="main">
+    <a href="playground.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Playground</a>
+    <div class="page-header">
+      <div><div class="page-title">Stack Playground</div><div class="page-subtitle">Push, Pop & Peek — visualize the LIFO data structure</div></div>
+    </div>
+
+    <div class="pg-grid">
+
+      <!-- Stack Visual -->
+      <div>
+        <div class="stack-wrap">
+          <div class="stack-label"><i class="fas fa-layer-group" style="color:var(--primary);margin-right:6px"></i> Stack (LIFO — Last In, First Out)</div>
+          <div class="stack-visual" id="stackVisual">
+            <div class="stack-empty" id="emptyMsg">
+              <i class="fas fa-layer-group"></i>
+              <span>Stack is empty</span>
+              <span style="font-size:12px">Push an element to get started</span>
+            </div>
+          </div>
+          <div class="top-pointer" id="topPointer" style="display:none">
+            <i class="fas fa-arrow-left"></i> TOP → <span id="topVal">—</span>
+          </div>
+        </div>
+
+        <div class="stack-stats">
+          <div class="sstat"><div class="val" id="statSize">0</div><div class="lbl">Size</div></div>
+          <div class="sstat"><div class="val" id="statPushes">0</div><div class="lbl">Pushes</div></div>
+          <div class="sstat"><div class="val" id="statPops">0</div><div class="lbl">Pops</div></div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-panel">
+
+        <!-- Push -->
+        <div class="op-card">
+          <h3><i class="fas fa-arrow-down"></i> Push</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Add an element to the top of the stack. Time complexity: <strong style="color:var(--accent)">O(1)</strong></p>
+          <div class="input-row">
+            <input type="text" class="input" id="pushInput" placeholder="Enter value (e.g. 42, 'hello')" maxlength="20" />
+            <button class="btn btn-primary" onclick="push()"><i class="fas fa-plus"></i> Push</button>
+          </div>
+        </div>
+
+        <!-- Pop -->
+        <div class="op-card">
+          <h3><i class="fas fa-arrow-up"></i> Pop</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Remove and return the top element. Time complexity: <strong style="color:var(--accent)">O(1)</strong></p>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="pop()"><i class="fas fa-minus"></i> Pop Top Element</button>
+        </div>
+
+        <!-- Peek -->
+        <div class="op-card">
+          <h3><i class="fas fa-eye"></i> Peek</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">View the top element without removing it. Time complexity: <strong style="color:var(--accent)">O(1)</strong></p>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="peek()"><i class="fas fa-search"></i> Peek Top Element</button>
+        </div>
+
+        <!-- Clear -->
+        <div class="op-card">
+          <h3><i class="fas fa-trash"></i> Clear Stack</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Remove all elements from the stack.</p>
+          <button class="btn btn-danger" style="width:100%;justify-content:center" onclick="clearStack()"><i class="fas fa-trash"></i> Clear All</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Operation Log -->
+    <div class="log-wrap">
+      <h3><i class="fas fa-terminal" style="color:var(--muted)"></i> Operation Log</h3>
+      <div class="log-list" id="logList">
+        <div class="log-item log-peek"><i class="fas fa-info-circle"></i> Stack initialized. Ready for operations.</div>
+      </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="card" style="margin-top:20px">
+      <div class="card-body">
+        <h2 style="font-size:17px;font-weight:700;margin-bottom:16px">Stack — Key Operations</h2>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="op">push(x)</div>
+            <div class="cx">Time: O(1) | Space: O(1)</div>
+            <div class="desc">Adds element x on top of the stack. The new element becomes the new TOP.</div>
+          </div>
+          <div class="info-card">
+            <div class="op">pop()</div>
+            <div class="cx">Time: O(1) | Space: O(1)</div>
+            <div class="desc">Removes and returns the TOP element. Throws underflow error if stack is empty.</div>
+          </div>
+          <div class="info-card">
+            <div class="op">peek() / top()</div>
+            <div class="cx">Time: O(1) | Space: O(1)</div>
+            <div class="desc">Returns the TOP element without removing it. Also called top() in some implementations.</div>
+          </div>
+          <div class="info-card">
+            <div class="op">isEmpty()</div>
+            <div class="cx">Time: O(1) | Space: O(1)</div>
+            <div class="desc">Returns true if the stack has no elements. Always check this before pop() or peek().</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--muted);line-height:1.65">
+          A Stack is a linear data structure that follows the <strong style="color:var(--text)">LIFO (Last In, First Out)</strong> principle. 
+          Think of it like a stack of plates — you can only add or remove from the top. 
+          Stacks are used in function call management, undo operations, expression evaluation, and backtracking algorithms like DFS.
+        </p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const user = JSON.parse(localStorage.getItem('cb_current_user')||'null');
+if (!user) window.location.href='login.html';
+applyTheme(localStorage.getItem('cb_theme')||'dark');
+function applyTheme(m){ document.body.classList.toggle('light',m==='light'); }
+
+// ── Stack State ────────────────────────────────────────────
+let stack = [];
+let totalPushes = 0, totalPops = 0;
+const MAX_SIZE = 12;
+
+// ── DOM ────────────────────────────────────────────────────
+const stackVisual = document.getElementById('stackVisual');
+const emptyMsg    = document.getElementById('emptyMsg');
+const topPointer  = document.getElementById('topPointer');
+const topVal      = document.getElementById('topVal');
+const logList     = document.getElementById('logList');
+
+// ── Render ─────────────────────────────────────────────────
+function render(){
+  // clear existing items (keep emptyMsg)
+  Array.from(stackVisual.children).forEach(c=>{ if(c.id!=='emptyMsg') c.remove(); });
+
+  if(stack.length===0){
+    emptyMsg.style.display='flex';
+    topPointer.style.display='none';
+  } else {
+    emptyMsg.style.display='none';
+    topPointer.style.display='flex';
+    topVal.textContent = stack[stack.length-1];
+
+    stack.forEach((val,i)=>{
+      const item = document.createElement('div');
+      item.className = 'stack-item' + (i===stack.length-1?' top':'');
+      item.id = `stack-item-${i}`;
+      item.innerHTML = `
+        <span>${val}</span>
+        <span class="idx">[${i}]${i===stack.length-1?' ← TOP':''}</span>
+      `;
+      stackVisual.appendChild(item);
+    });
+  }
+
+  document.getElementById('statSize').textContent   = stack.length;
+  document.getElementById('statPushes').textContent = totalPushes;
+  document.getElementById('statPops').textContent   = totalPops;
+}
+
+// ── Log ────────────────────────────────────────────────────
+function addLog(msg, type='peek'){
+  const item = document.createElement('div');
+  item.className = `log-item log-${type}`;
+  const icons = {push:'fa-arrow-down',pop:'fa-arrow-up',peek:'fa-eye',clear:'fa-trash',error:'fa-exclamation-circle'};
+  item.innerHTML = `<i class="fas ${icons[type]||'fa-info-circle'}"></i> ${msg}`;
+  logList.insertBefore(item, logList.firstChild);
+  // keep max 20 logs
+  while(logList.children.length>20) logList.removeChild(logList.lastChild);
+}
+
+// ── Operations ─────────────────────────────────────────────
+function push(){
+  const input = document.getElementById('pushInput');
+  const val   = input.value.trim();
+  if(!val) return addLog('Push failed: No value entered.','error');
+  if(stack.length>=MAX_SIZE) return addLog(`Push failed: Stack overflow! Max size is ${MAX_SIZE}.`,'error');
+
+  stack.push(val);
+  totalPushes++;
+  render();
+  addLog(`Pushed "${val}" → Stack size: ${stack.length}`,'push');
+  input.value='';
+  input.focus();
+
+  // flash top item
+  setTimeout(()=>{
+    const top = stackVisual.querySelector('.stack-item.top');
+    if(top){ top.style.transform='scale(1.05)'; setTimeout(()=>top.style.transform='',200); }
+  },50);
+}
+
+async function pop(){
+  if(stack.length===0) return addLog('Pop failed: Stack underflow! Stack is empty.','error');
+
+  // animate out
+  const topItem = stackVisual.querySelector('.stack-item.top');
+  if(topItem){ topItem.classList.add('popping'); await new Promise(r=>setTimeout(r,280)); }
+
+  const val = stack.pop();
+  totalPops++;
+  render();
+  addLog(`Popped "${val}" ← Stack size: ${stack.length}`,'pop');
+}
+
+function peek(){
+  if(stack.length===0) return addLog('Peek failed: Stack is empty.','error');
+  const val = stack[stack.length-1];
+  addLog(`Peek → Top element is "${val}" (stack unchanged)`,'peek');
+
+  // highlight top
+  const topItem = stackVisual.querySelector('.stack-item.top');
+  if(topItem){
+    topItem.style.boxShadow='0 0 20px rgba(125,211,252,0.6)';
+    setTimeout(()=>topItem.style.boxShadow='',800);
+  }
+}
+
+function clearStack(){
+  if(stack.length===0) return addLog('Stack is already empty.','error');
+  const size=stack.length;
+  stack=[];
+  render();
+  addLog(`Cleared stack (removed ${size} elements)`,'clear');
+}
+
+// ── Enter key support ──────────────────────────────────────
+document.getElementById('pushInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter') push();
+});
+
+// ── Init ───────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
