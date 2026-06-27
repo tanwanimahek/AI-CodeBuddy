@@ -17,31 +17,17 @@
 .panel-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .panel-header h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
 .panel-header h3 i{color:var(--primary)}
-
 .lang-select{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:6px 10px;font-size:13px;cursor:pointer;outline:none;font-family:Inter,sans-serif}
-
-textarea#codeInput{
-  flex:1;width:100%;min-height:360px;
-  background:var(--bg-deep);color:#e2e8f0;
-  border:none;outline:none;resize:none;
-  padding:18px;font-family:'Fira Code',monospace;
-  font-size:14px;line-height:1.7;
-  tab-size:2;
-}
+textarea#codeInput{flex:1;width:100%;min-height:360px;background:var(--bg-deep);color:#e2e8f0;border:none;outline:none;resize:none;padding:18px;font-family:'Fira Code',monospace;font-size:14px;line-height:1.7;tab-size:2}
 textarea#codeInput::placeholder{color:var(--muted)}
-
 .panel-footer{padding:14px 18px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-shrink:0}
 
 /* Output Panel */
 .output-panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;min-height:500px}
-
-#explanationArea{
-  flex:1;padding:22px;overflow-y:auto;
-  font-size:14px;line-height:1.75;color:var(--text);
-}
+#explanationArea{flex:1;padding:22px;overflow-y:auto;font-size:14px;line-height:1.75;color:var(--text)}
 #explanationArea h3{font-size:15px;font-weight:700;color:var(--accent);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
 #explanationArea h3:first-child{margin-top:0}
-#explanationArea p{margin-bottom:12px;color:var(--text)}
+#explanationArea p{margin-bottom:12px}
 #explanationArea code{background:var(--bg-deep);color:var(--accent);padding:2px 7px;border-radius:4px;font-family:'Fira Code',monospace;font-size:13px}
 #explanationArea pre{background:var(--bg-deep);border-radius:var(--radius-sm);padding:14px;overflow-x:auto;margin:10px 0}
 #explanationArea pre code{background:transparent;padding:0;display:block;font-size:13px}
@@ -49,13 +35,29 @@ textarea#codeInput::placeholder{color:var(--muted)}
 #explanationArea li{margin-bottom:6px;color:var(--muted)}
 #explanationArea strong{color:var(--text);font-weight:600}
 
-.explanation-placeholder{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  height:100%;gap:14px;color:var(--muted);text-align:center;padding:40px;
-}
+/* TC/SC Cards */
+.complexity-display{padding:20px;display:none;flex-direction:column;gap:14px}
+.complexity-display.visible{display:flex}
+.tc-sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px}
+.tc-card .tc-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.tc-card .tc-val{font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.tc-card .tc-desc{font-size:13px;color:var(--muted);line-height:1.5}
+.cases-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.case-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.case-card .case-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.case-card .case-val{font-size:16px;font-weight:700;color:var(--accent)}
+
+/* Placeholder */
+.explanation-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;color:var(--muted);text-align:center;padding:40px}
 .explanation-placeholder i{font-size:48px;opacity:0.2}
 .explanation-placeholder h3{font-size:16px;font-weight:600;color:var(--muted)}
 .explanation-placeholder p{font-size:13px;max-width:280px;line-height:1.6}
+
+/* Reset bar — shows after explanation */
+.reset-bar{padding:12px 18px;border-top:1px solid var(--border);background:rgba(126,111,255,0.06);display:none;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.reset-bar p{font-size:13px;color:var(--muted)}
+.reset-bar.visible{display:flex}
 
 /* Loading */
 .loading-lines{display:none;padding:22px;flex-direction:column;gap:10px}
@@ -70,14 +72,15 @@ textarea#codeInput::placeholder{color:var(--muted)}
 .mode-tab{flex:1;padding:8px;border-radius:6px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted);border:none;background:transparent;transition:var(--transition)}
 .mode-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
 
-/* Copy btn */
 .copy-out-btn{background:rgba(126,111,255,0.12);border:1px solid var(--border);color:var(--primary);border-radius:var(--radius-sm);padding:7px 12px;cursor:pointer;font-size:13px;transition:var(--transition)}
 .copy-out-btn:hover{background:rgba(126,111,255,0.22)}
 
-/* Examples */
 .examples-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .example-chip{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--muted);cursor:pointer;transition:var(--transition)}
 .example-chip:hover{border-color:var(--primary);color:var(--primary)}
+
+.shortcut-hint{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.shortcut-hint kbd{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2px 6px;font-size:11px}
 </style>
 </head>
 <body>
@@ -102,10 +105,10 @@ textarea#codeInput::placeholder{color:var(--muted)}
 
     <!-- Mode Tabs -->
     <div class="mode-tabs">
-      <button class="mode-tab active" onclick="setMode('explain',this)"><i class="fas fa-book-open"></i> Explain Code</button>
-      <button class="mode-tab" onclick="setMode('complexity',this)"><i class="fas fa-chart-line"></i> Time & Space Complexity</button>
-      <button class="mode-tab" onclick="setMode('bugs',this)"><i class="fas fa-bug"></i> Find Bugs</button>
-      <button class="mode-tab" onclick="setMode('optimize',this)"><i class="fas fa-bolt"></i> Optimize</button>
+      <button class="mode-tab active" id="tab-explain"     onclick="setMode('explain',this)"><i class="fas fa-book-open"></i> Explain Code</button>
+      <button class="mode-tab"        id="tab-complexity"  onclick="setMode('complexity',this)"><i class="fas fa-chart-line"></i> Time & Space Complexity</button>
+      <button class="mode-tab"        id="tab-bugs"        onclick="setMode('bugs',this)"><i class="fas fa-bug"></i> Find Bugs</button>
+      <button class="mode-tab"        id="tab-optimize"    onclick="setMode('optimize',this)"><i class="fas fa-bolt"></i> Optimize</button>
     </div>
 
     <div class="explainer-grid">
@@ -144,7 +147,7 @@ function binarySearch(arr, target) {
           <button class="btn btn-primary" id="explainBtn" onclick="explainCode()" style="flex:1;justify-content:center">
             <i class="fas fa-magic"></i> <span id="btnText">Explain Code</span>
           </button>
-          <button class="btn btn-ghost" onclick="clearCode()"><i class="fas fa-trash"></i></button>
+          <button class="btn btn-ghost" onclick="resetAll()" title="Clear & start over"><i class="fas fa-redo"></i></button>
         </div>
 
         <div style="padding:0 18px 14px">
@@ -155,16 +158,18 @@ function binarySearch(arr, target) {
             <div class="example-chip" onclick="loadExample('fibonacci')">Fibonacci</div>
             <div class="example-chip" onclick="loadExample('linked')">Linked List</div>
           </div>
+          <p class="shortcut-hint" style="margin-top:10px"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run</p>
         </div>
       </div>
 
       <!-- Output Panel -->
       <div class="output-panel">
         <div class="panel-header">
-          <h3><i class="fas fa-graduation-cap" style="color:var(--success)"></i> AI Explanation</h3>
+          <h3><i class="fas fa-graduation-cap" style="color:var(--success)"></i> <span id="outputLabel">AI Explanation</span></h3>
           <button class="copy-out-btn" onclick="copyExplanation()"><i class="fas fa-copy"></i> Copy</button>
         </div>
 
+        <!-- Shimmer loading -->
         <div class="loading-lines" id="loadingLines">
           <div class="loading-line long"></div>
           <div class="loading-line medium"></div>
@@ -176,15 +181,46 @@ function binarySearch(arr, target) {
           <div class="loading-line short"></div>
         </div>
 
+        <!-- TC/SC structured display -->
+        <div class="complexity-display" id="complexityDisplay">
+          <div class="tc-sc-grid">
+            <div class="tc-card">
+              <div class="tc-label">⏱ Time Complexity</div>
+              <div class="tc-val" id="tcVal">—</div>
+              <div class="tc-desc" id="tcDesc">Run the analysis to see results.</div>
+            </div>
+            <div class="tc-card">
+              <div class="tc-label">💾 Space Complexity</div>
+              <div class="tc-val" id="scVal">—</div>
+              <div class="tc-desc" id="scDesc">Run the analysis to see results.</div>
+            </div>
+          </div>
+          <div class="cases-grid">
+            <div class="case-card"><div class="case-label">Best Case</div><div class="case-val" id="bestVal">—</div></div>
+            <div class="case-card"><div class="case-label">Average Case</div><div class="case-val" id="avgVal">—</div></div>
+            <div class="case-card"><div class="case-label">Worst Case</div><div class="case-val" id="worstVal">—</div></div>
+          </div>
+          <div id="complexityNotes" style="font-size:14px;color:var(--muted);line-height:1.65;padding:4px 0"></div>
+        </div>
+
+        <!-- Main explanation text -->
         <div id="explanationArea">
-          <div class="explanation-placeholder">
+          <div class="explanation-placeholder" id="placeholder">
             <i class="fas fa-brain"></i>
             <h3>Ready to Explain</h3>
             <p>Paste your code on the left and click <strong>Explain Code</strong> to get a detailed breakdown powered by Gemini.</p>
           </div>
         </div>
-      </div>
 
+        <!-- Reset bar shown after explanation is done -->
+        <div class="reset-bar" id="resetBar">
+          <p><i class="fas fa-check-circle" style="color:var(--success);margin-right:6px"></i> Done! Want to analyze new code?</p>
+          <button class="btn btn-primary" onclick="resetAll()" style="padding:8px 16px;font-size:13px">
+            <i class="fas fa-plus"></i> New Code
+          </button>
+        </div>
+
+      </div>
     </div>
   </main>
 </div>
@@ -196,33 +232,46 @@ applyTheme(localStorage.getItem('cb_theme')||'dark');
 function applyTheme(m){ document.body.classList.toggle('light',m==='light'); }
 
 let currentMode = 'explain';
+let hasResult = false;
 
+// ── Mode Prompts ───────────────────────────────────────────
 const modePrompts = {
-  explain: (code, lang) => `You are an expert coding instructor. Explain the following ${lang} code in a clear, beginner-friendly way. Break it down line by line or section by section. Use simple language. Format your response with clear sections using ### headings. Explain: 1) What the code does overall, 2) How it works step by step, 3) Key concepts used, 4) Example of how to use it.\n\nCode:\n\`\`\`${lang}\n${code}\n\`\`\``,
+  explain: (code, lang) =>
+    `You are an expert coding instructor. Explain the following ${lang} code clearly and in a beginner-friendly way. Use ### headings for sections. Cover: 1) What the code does overall, 2) How it works step by step, 3) Key concepts used, 4) Example usage.\n\nCode:\n\`\`\`${lang}\n${code}\n\`\`\``,
 
-  complexity: (code, lang) => `You are an expert in algorithms. Analyze the following ${lang} code and provide: 1) Time Complexity with explanation of why, 2) Space Complexity with explanation, 3) Best case, Average case, Worst case analysis, 4) Suggestions to improve complexity if possible. Use ### headings and be specific.\n\nCode:\n\`\`\`${lang}\n${code}\n\`\`\``,
+  complexity: (code, lang) =>
+    `You are an algorithm expert. Analyze this ${lang} code and respond ONLY in this exact JSON format (no extra text, no markdown fences):
+{
+  "timeComplexity": "O(...)",
+  "timeExplanation": "one sentence why",
+  "spaceComplexity": "O(...)",
+  "spaceExplanation": "one sentence why",
+  "bestCase": "O(...)",
+  "averageCase": "O(...)",
+  "worstCase": "O(...)",
+  "notes": "2-3 sentences about the complexity and any optimization tips"
+}
 
-  bugs: (code, lang) => `You are an expert code reviewer. Analyze the following ${lang} code for bugs, errors, edge cases, and potential issues. For each issue found: 1) Describe the bug, 2) Show the problematic line, 3) Explain why it's a bug, 4) Provide the fix. If no bugs found, explain why the code is correct. Use ### headings.\n\nCode:\n\`\`\`${lang}\n${code}\n\`\`\``,
+Code:\n${code}`,
 
-  optimize: (code, lang) => `You are an expert software engineer. Analyze the following ${lang} code and provide optimization suggestions: 1) Current issues or inefficiencies, 2) Optimized version of the code, 3) Explanation of what changed and why it's better, 4) Performance improvement achieved. Use ### headings and show actual improved code.\n\nCode:\n\`\`\`${lang}\n${code}\n\`\`\``
+  bugs: (code, lang) =>
+    `You are an expert code reviewer. Analyze this ${lang} code for bugs, errors, edge cases and issues. For each issue: describe the bug, show the line, explain why it's wrong, provide the fix. Use ### headings. If no bugs, confirm the code is correct.\n\nCode:\n\`\`\`${lang}\n${code}\n\`\`\``,
+
+  optimize: (code, lang) =>
+    `You are a senior software engineer. Analyze this ${lang} code and provide: 1) Current inefficiencies, 2) Optimized version of the code, 3) Explanation of improvements, 4) Performance gain. Use ### headings and show actual improved code.\n\nCode:\n\`\`\`${lang}\n${code}\n\`\`\``
 };
 
 const btnLabels = {
-  explain: 'Explain Code',
-  complexity: 'Analyze Complexity',
-  bugs: 'Find Bugs',
-  optimize: 'Optimize Code'
+  explain:'Explain Code', complexity:'Analyze Complexity', bugs:'Find Bugs', optimize:'Optimize Code'
 };
 
-function setMode(mode, btn){
-  currentMode = mode;
-  document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('btnText').textContent = btnLabels[mode];
-}
+const outputLabels = {
+  explain:'AI Explanation', complexity:'Time & Space Complexity', bugs:'Bug Report', optimize:'Optimized Code'
+};
 
+// ── Examples ───────────────────────────────────────────────
 const examples = {
-  binary: `function binarySearch(arr, target) {
+  binary:`function binarySearch(arr, target) {
   let left = 0, right = arr.length - 1;
   while (left <= right) {
     let mid = Math.floor((left + right) / 2);
@@ -232,24 +281,21 @@ const examples = {
   }
   return -1;
 }`,
-  bubble: `def bubble_sort(arr):
+  bubble:`def bubble_sort(arr):
     n = len(arr)
     for i in range(n):
         for j in range(0, n-i-1):
             if arr[j] > arr[j+1]:
                 arr[j], arr[j+1] = arr[j+1], arr[j]
     return arr`,
-  fibonacci: `function fibonacci(n, memo = {}) {
+  fibonacci:`function fibonacci(n, memo = {}) {
   if (n in memo) return memo[n];
   if (n <= 1) return n;
   memo[n] = fibonacci(n-1, memo) + fibonacci(n-2, memo);
   return memo[n];
 }`,
-  linked: `class Node {
-  constructor(val) {
-    this.val = val;
-    this.next = null;
-  }
+  linked:`class Node {
+  constructor(val) { this.val = val; this.next = null; }
 }
 class LinkedList {
   constructor() { this.head = null; }
@@ -269,114 +315,179 @@ class LinkedList {
 };
 
 function loadExample(key){
+  if(hasResult) resetAll();
   document.getElementById('codeInput').value = examples[key];
-  const langMap = {binary:'javascript',bubble:'python',fibonacci:'javascript',linked:'javascript'};
+  const langMap={binary:'javascript',bubble:'python',fibonacci:'javascript',linked:'javascript'};
   document.getElementById('langSelect').value = langMap[key];
 }
 
-function clearCode(){
-  document.getElementById('codeInput').value='';
+// ── Mode switching ─────────────────────────────────────────
+function setMode(mode, btn){
+  currentMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  // directly update the button itself so it always reflects current tab
+  document.getElementById('explainBtn').innerHTML = `<i class="fas fa-magic"></i> <span id="btnText">${btnLabels[mode]}</span>`;
+  document.getElementById('outputLabel').textContent = outputLabels[mode];
+}
+
+// ── Reset ──────────────────────────────────────────────────
+function resetAll(){
+  hasResult = false;
+  document.getElementById('codeInput').value = '';
+  document.getElementById('codeInput').focus();
+
+  // hide output areas
   document.getElementById('explanationArea').innerHTML=`
-    <div class="explanation-placeholder">
+    <div class="explanation-placeholder" id="placeholder">
       <i class="fas fa-brain"></i>
       <h3>Ready to Explain</h3>
       <p>Paste your code on the left and click <strong>Explain Code</strong> to get a detailed breakdown powered by Gemini.</p>
     </div>`;
+  document.getElementById('complexityDisplay').classList.remove('visible');
+  document.getElementById('resetBar').classList.remove('visible');
+  document.getElementById('explanationArea').style.display='block';
+
+  // reset TC/SC values
+  document.getElementById('tcVal').textContent='—';
+  document.getElementById('scVal').textContent='—';
+  document.getElementById('tcDesc').textContent='Run the analysis to see results.';
+  document.getElementById('scDesc').textContent='Run the analysis to see results.';
+  document.getElementById('bestVal').textContent='—';
+  document.getElementById('avgVal').textContent='—';
+  document.getElementById('worstVal').textContent='—';
+  document.getElementById('complexityNotes').textContent='';
 }
 
-function formatExplanation(text){
-  // Convert markdown-style to HTML
-  text = text.replace(/```[\w]*\n?([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
-  text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
-  text = text.replace(/^### (.+)$/gm, '<h3><i class="fas fa-chevron-right" style="font-size:12px;color:var(--primary)"></i> $1</h3>');
-  text = text.replace(/^## (.+)$/gm, '<h3>$1</h3>');
-  text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  text = text.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
-  text = text.replace(/^- (.+)$/gm, '<li>$1</li>');
-  text = text.replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>');
-  text = text.split('\n\n').filter(p=>p.trim()&&!p.startsWith('<h')&&!p.startsWith('<ul')&&!p.startsWith('<pre')).map(p=>`<p>${p}</p>`).join('')+text.match(/(<h3>.*<\/h3>|<ul>[\s\S]*?<\/ul>|<pre>[\s\S]*?<\/pre>)/g)?.join('')||text;
-  return text;
-}
-
+// ── Main explain function ──────────────────────────────────
 async function explainCode(){
   const code = document.getElementById('codeInput').value.trim();
-  if(!code) return;
+  if(!code){
+    document.getElementById('codeInput').focus();
+    document.getElementById('codeInput').style.borderBottom='2px solid var(--danger)';
+    setTimeout(()=>document.getElementById('codeInput').style.borderBottom='',1500);
+    return;
+  }
 
   const lang = document.getElementById('langSelect').value;
-  const prompt = modePrompts[currentMode](code, lang==='auto'?'code':lang);
+  const prompt = modePrompts[currentMode](code, lang==='auto'?'the given':lang);
 
-  const explainBtn = document.getElementById('explainBtn');
-  const loadingLines = document.getElementById('loadingLines');
-  const explanationArea = document.getElementById('explanationArea');
+  const explainBtn     = document.getElementById('explainBtn');
+  const loadingLines   = document.getElementById('loadingLines');
+  const explanationArea= document.getElementById('explanationArea');
+  const complexityDisplay = document.getElementById('complexityDisplay');
+  const resetBar       = document.getElementById('resetBar');
 
-  explainBtn.disabled=true;
-  explanationArea.style.display='none';
-  loadingLines.style.display='flex';
+  // UI: loading state
+  explainBtn.disabled = true;
+  explainBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+  explanationArea.style.display = 'none';
+  complexityDisplay.classList.remove('visible');
+  resetBar.classList.remove('visible');
+  loadingLines.style.display = 'flex';
 
   try {
-    const response = await fetch('/api/ask', {
+    const response = await fetch('/api/ask',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify({question: prompt})
     });
-
     const data = await response.json();
     if(!response.ok) throw new Error(data.error||'Server error');
 
-    let text = data.answer;
+    loadingLines.style.display = 'none';
 
-    // Format code blocks
-    text = text.replace(/```([\w]*)\n?([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
-    text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
-
-    // Format headings
-    text = text.replace(/^### (.+)$/gm, '<h3><i class="fas fa-chevron-right" style="font-size:11px"></i> $1</h3>');
-    text = text.replace(/^## (.+)$/gm, '<h3>$1</h3>');
-
-    // Bold
-    text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-
-    // Lists
-    text = text.replace(/^[\*\-] (.+)$/gm, '<li>$1</li>');
-    text = text.replace(/^(\d+)\. (.+)$/gm, '<li>$2</li>');
-
-    // Paragraphs for plain lines
-    const lines = text.split('\n');
-    let html = '';
-    let inList = false;
-    for(const line of lines){
-      if(line.startsWith('<li>')){
-        if(!inList){ html+='<ul>'; inList=true; }
-        html+=line;
-      } else {
-        if(inList){ html+='</ul>'; inList=false; }
-        if(line.startsWith('<h3>')||line.startsWith('<pre>')||line.trim()==='') html+=line;
-        else if(line.trim()) html+=`<p>${line}</p>`;
+    if(currentMode === 'complexity'){
+      // Parse JSON response for TC/SC
+      let parsed;
+      try {
+        const raw = data.answer.replace(/```json|```/g,'').trim();
+        parsed = JSON.parse(raw);
+      } catch(e){
+        // fallback: show raw text
+        explanationArea.innerHTML = `<div style="padding:4px">${formatText(data.answer)}</div>`;
+        explanationArea.style.display = 'block';
+        hasResult = true;
+        resetBar.classList.add('visible');
+        return;
       }
-    }
-    if(inList) html+='</ul>';
 
-    explanationArea.innerHTML = html;
+      document.getElementById('tcVal').textContent   = parsed.timeComplexity   || '—';
+      document.getElementById('scVal').textContent   = parsed.spaceComplexity  || '—';
+      document.getElementById('tcDesc').textContent  = parsed.timeExplanation  || '';
+      document.getElementById('scDesc').textContent  = parsed.spaceExplanation || '';
+      document.getElementById('bestVal').textContent  = parsed.bestCase    || '—';
+      document.getElementById('avgVal').textContent   = parsed.averageCase || '—';
+      document.getElementById('worstVal').textContent = parsed.worstCase   || '—';
+      document.getElementById('complexityNotes').textContent = parsed.notes || '';
+
+      complexityDisplay.classList.add('visible');
+      explanationArea.style.display = 'none';
+
+    } else {
+      // Format and show text explanation
+      explanationArea.innerHTML = formatText(data.answer);
+      explanationArea.style.display = 'block';
+    }
+
+    hasResult = true;
+    resetBar.classList.add('visible');
 
   } catch(err){
-    explanationArea.innerHTML=`<div class="alert alert-error"><i class="fas fa-bug"></i> ${err.message}</div>`;
-  } finally {
-    explainBtn.disabled=false;
     loadingLines.style.display='none';
+    explanationArea.innerHTML=`<div class="alert alert-error" style="margin:16px"><i class="fas fa-bug"></i> ${err.message}</div>`;
     explanationArea.style.display='block';
+  } finally {
+    explainBtn.disabled = false;
+    explainBtn.innerHTML = `<i class="fas fa-magic"></i> <span id="btnText">${btnLabels[currentMode]}</span>`;
   }
 }
 
+// ── Text formatter ─────────────────────────────────────────
+function formatText(text){
+  // code blocks
+  text = text.replace(/```([\w]*)\n?([\s\S]*?)```/g,'<pre><code>$2</code></pre>');
+  text = text.replace(/`([^`]+)`/g,'<code>$1</code>');
+  // headings
+  text = text.replace(/^### (.+)$/gm,'<h3><i class="fas fa-chevron-right" style="font-size:11px;margin-right:4px"></i>$1</h3>');
+  text = text.replace(/^## (.+)$/gm,'<h3>$1</h3>');
+  // bold
+  text = text.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  // lists
+  text = text.replace(/^[\*\-] (.+)$/gm,'<li>$1</li>');
+  text = text.replace(/^\d+\. (.+)$/gm,'<li>$1</li>');
+
+  // build HTML line by line
+  const lines = text.split('\n');
+  let html='', inList=false;
+  for(const line of lines){
+    if(line.startsWith('<li>')){
+      if(!inList){html+='<ul>';inList=true;}
+      html+=line;
+    } else {
+      if(inList){html+='</ul>';inList=false;}
+      if(line.startsWith('<h3>')||line.startsWith('<pre>')){html+=line;}
+      else if(line.trim()) html+=`<p>${line}</p>`;
+    }
+  }
+  if(inList) html+='</ul>';
+  return html;
+}
+
 function copyExplanation(){
-  const text = document.getElementById('explanationArea').innerText;
+  const text = document.getElementById('explanationArea').innerText ||
+               document.getElementById('complexityDisplay').innerText;
   navigator.clipboard.writeText(text).then(()=>{
-    const btn = document.querySelector('.copy-out-btn');
+    const btn=document.querySelector('.copy-out-btn');
     btn.innerHTML='<i class="fas fa-check"></i> Copied!';
     setTimeout(()=>btn.innerHTML='<i class="fas fa-copy"></i> Copy',1500);
   });
 }
 
-// Ctrl+Enter to explain
+function clearCode(){
+  resetAll();
+}
+
 document.getElementById('codeInput').addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.key==='Enter') explainCode();
 });
