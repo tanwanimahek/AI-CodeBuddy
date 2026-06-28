@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <link rel="stylesheet" href="theme.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="toast.js"></script>
 <style>
 .history-item {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -89,14 +90,15 @@ function renderHistory() {
 }
 
 function clearHistory() {
-  if (!confirm('Clear all history?')) return;
+  if (!localStorage.getItem('questionHistory')) return Toast.warning('History is already empty.');
   localStorage.removeItem('questionHistory');
   renderHistory();
+  Toast.success('History cleared!');
 }
 
 function exportPDF() {
   const data = getData();
-  if (data.length === 0) return alert('No history to export.');
+  if (data.length === 0) return Toast.warning('No history to export yet!');
 
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
@@ -127,6 +129,7 @@ function exportPDF() {
   });
 
   doc.save('codebuddy-history.pdf');
+  Toast.success('PDF exported successfully!');
 }
 
 renderHistory();

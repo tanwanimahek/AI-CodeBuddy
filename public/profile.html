@@ -121,6 +121,7 @@ function toggleEdit() {
   } else {
     btn.innerHTML = '<i class="fas fa-pen"></i> Edit';
     const updated = {...user, name: document.getElementById('nameField').innerText};
+    Toast.success('Profile saved!');
     localStorage.setItem('cb_current_user', JSON.stringify(updated));
   }
   updateCompletion();
@@ -150,5 +151,6 @@ applyTheme(localStorage.getItem('cb_theme')||'dark');
 function applyTheme(m){ document.body.classList.toggle('light',m==='light'); }
 updateCompletion();
 </script>
+<script src="toast.js"></script>
 </body>
 </html>

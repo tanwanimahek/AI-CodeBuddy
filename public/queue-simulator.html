@@ -290,7 +290,7 @@ function enqueue(){
   const input = document.getElementById('enqueueInput');
   const val   = input.value.trim();
   if(!val) return addLog('Enqueue failed: No value entered.','error');
-  if(queue.length>=MAX_SIZE) return addLog(`Enqueue failed: Queue overflow! Max size is ${MAX_SIZE}.`,'error');
+  if(queue.length>=MAX_SIZE){ addLog(`Enqueue failed: Queue overflow! Max size is ${MAX_SIZE}.`,'error'); Toast.error('Queue is full! Max size reached.'); return; }
   queue.push(val);
   totalEnqueues++;
   render();
@@ -305,7 +305,7 @@ function enqueue(){
 }
 
 async function dequeue(){
-  if(queue.length===0) return addLog('Dequeue failed: Queue underflow! Queue is empty.','error');
+  if(queue.length===0){ addLog('Dequeue failed: Queue underflow! Queue is empty.','error'); Toast.error('Queue is empty — nothing to dequeue!'); return; }
 
   const frontItem = queueTrack.querySelector('.queue-item.front');
   if(frontItem){
@@ -345,5 +345,6 @@ document.getElementById('enqueueInput').addEventListener('keydown',e=>{
 
 render();
 </script>
+<script src="toast.js"></script>
 </body>
 </html>

@@ -273,7 +273,7 @@ function push(){
   const input = document.getElementById('pushInput');
   const val   = input.value.trim();
   if(!val) return addLog('Push failed: No value entered.','error');
-  if(stack.length>=MAX_SIZE) return addLog(`Push failed: Stack overflow! Max size is ${MAX_SIZE}.`,'error');
+  if(stack.length>=MAX_SIZE){ addLog(`Push failed: Stack overflow! Max size is ${MAX_SIZE}.`,'error'); Toast.error('Stack overflow! Max size reached.'); return; }
 
   stack.push(val);
   totalPushes++;
@@ -290,7 +290,7 @@ function push(){
 }
 
 async function pop(){
-  if(stack.length===0) return addLog('Pop failed: Stack underflow! Stack is empty.','error');
+  if(stack.length===0){ addLog('Pop failed: Stack underflow! Stack is empty.','error'); Toast.error('Stack is empty — nothing to pop!'); return; }
 
   // animate out
   const topItem = stackVisual.querySelector('.stack-item.top');
@@ -331,5 +331,6 @@ document.getElementById('pushInput').addEventListener('keydown',e=>{
 // ── Init ───────────────────────────────────────────────────
 render();
 </script>
+<script src="toast.js"></script>
 </body>
 </html>

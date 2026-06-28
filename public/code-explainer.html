@@ -366,6 +366,7 @@ async function explainCode(){
     document.getElementById('codeInput').focus();
     document.getElementById('codeInput').style.borderBottom='2px solid var(--danger)';
     setTimeout(()=>document.getElementById('codeInput').style.borderBottom='',1500);
+    Toast.warning('Please paste some code first!');
     return;
   }
 
@@ -432,10 +433,12 @@ async function explainCode(){
 
     hasResult = true;
     resetBar.classList.add('visible');
+    Toast.success('Analysis complete!');
 
   } catch(err){
     loadingLines.style.display='none';
     explanationArea.innerHTML=`<div class="alert alert-error" style="margin:16px"><i class="fas fa-bug"></i> ${err.message}</div>`;
+    Toast.error('Analysis failed. Please try again.');
     explanationArea.style.display='block';
   } finally {
     explainBtn.disabled = false;
@@ -480,7 +483,7 @@ function copyExplanation(){
   navigator.clipboard.writeText(text).then(()=>{
     const btn=document.querySelector('.copy-out-btn');
     btn.innerHTML='<i class="fas fa-check"></i> Copied!';
-    setTimeout(()=>btn.innerHTML='<i class="fas fa-copy"></i> Copy',1500);
+    setTimeout(()=>btn.innerHTML='<i class="fas fa-copy"></i> Copy',1500); Toast.success('Explanation copied!');
   });
 }
 
@@ -492,5 +495,6 @@ document.getElementById('codeInput').addEventListener('keydown',e=>{
   if(e.ctrlKey&&e.key==='Enter') explainCode();
 });
 </script>
+<script src="toast.js"></script>
 </body>
 </html>

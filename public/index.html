@@ -7,48 +7,38 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <link rel="stylesheet" href="theme.css" />
 <style>
-.dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.span2 { grid-column: span 2; }
-.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.topics-list { list-style: none; }
-.topics-list li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; display: flex; align-items: center; gap: 10px; color: var(--text); }
-.topics-list li:last-child { border-bottom: none; }
-.topics-list i { color: var(--primary); font-size: 12px; }
-textarea#questionInput { min-height: 140px; font-size: 15px; }
-.output-wrap { position: relative; }
-#outputArea {
-  min-height: 220px; max-height: 380px; overflow-y: auto;
-  padding: 22px; font-size: 15px; line-height: 1.7;
-  white-space: pre-wrap; word-wrap: break-word;
-}
-#outputArea code { background: var(--bg-deep); color: var(--accent); padding: 2px 8px; border-radius: 5px; font-family: 'Fira Code', monospace; font-size: 14px; }
-#outputArea pre { background: var(--bg-deep); border-radius: 10px; padding: 16px; overflow-x: auto; margin: 10px 0; }
-#outputArea pre code { background: transparent; padding: 0; display: block; }
-#outputArea p { margin-bottom: 14px; }
-.copy-btn {
-  position: absolute; top: 12px; right: 12px;
-  background: rgba(126,111,255,0.12); border: 1px solid var(--border);
-  color: var(--primary); border-radius: var(--radius-sm);
-  padding: 7px 10px; cursor: pointer; font-size: 13px; transition: var(--transition);
-}
-.copy-btn:hover { background: rgba(126,111,255,0.25); }
-.loading { text-align: center; padding: 30px; display: none; }
-.instructions-box {
-  background: rgba(126,111,255,0.07);
-  border-left: 3px solid var(--primary);
-  border-radius: var(--radius-sm);
-  padding: 14px 16px; margin-bottom: 20px; font-size: 14px; color: var(--muted);
-}
-@media (max-width: 900px) {
-  .dashboard-grid { grid-template-columns: 1fr; }
-  .span2 { grid-column: span 1; }
-}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.span2{grid-column:span 2}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.topics-list{list-style:none}
+.topics-list li{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;display:flex;align-items:center;gap:10px;color:var(--text)}
+.topics-list li:last-child{border-bottom:none}
+.topics-list i{color:var(--primary);font-size:12px}
+textarea#questionInput{min-height:140px;font-size:15px}
+.output-wrap{position:relative}
+#outputArea{min-height:220px;max-height:380px;overflow-y:auto;padding:22px;font-size:15px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}
+#outputArea code{background:var(--bg-deep);color:var(--accent);padding:2px 8px;border-radius:5px;font-family:'Fira Code',monospace;font-size:14px}
+#outputArea pre{background:var(--bg-deep);border-radius:10px;padding:16px;overflow-x:auto;margin:10px 0}
+#outputArea pre code{background:transparent;padding:0;display:block}
+#outputArea p{margin-bottom:14px}
+.copy-btn{position:absolute;top:12px;right:12px;background:rgba(126,111,255,0.12);border:1px solid var(--border);color:var(--primary);border-radius:var(--radius-sm);padding:7px 10px;cursor:pointer;font-size:13px;transition:var(--transition)}
+.copy-btn:hover{background:rgba(126,111,255,0.25)}
+.instructions-box{background:rgba(126,111,255,0.07);border-left:3px solid var(--primary);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:20px;font-size:14px;color:var(--muted)}
+
+/* Skeleton loader */
+.skeleton-wrap{padding:22px;display:none;flex-direction:column;gap:12px}
+.skeleton-line{height:14px;background:linear-gradient(90deg,var(--surface) 25%,var(--card-hover) 50%,var(--surface) 75%);background-size:200% 100%;border-radius:6px;animation:shimmer 1.5s infinite}
+.skeleton-line.s-short{width:45%}
+.skeleton-line.s-medium{width:72%}
+.skeleton-line.s-long{width:100%}
+.skeleton-line.s-code{width:100%;height:80px;border-radius:8px;margin:6px 0}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+@media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.span2{grid-column:span 1}}
 </style>
 </head>
 <body>
 <div class="app-layout">
-
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-logo">
       <div class="logo-icon"><i class="fas fa-robot"></i></div>
@@ -64,7 +54,6 @@ textarea#questionInput { min-height: 140px; font-size: 15px; }
     <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
   </aside>
 
-  <!-- Main -->
   <main class="main">
     <div class="page-header">
       <div>
@@ -72,7 +61,7 @@ textarea#questionInput { min-height: 140px; font-size: 15px; }
         <div class="page-subtitle">Ask anything. Learn everything.</div>
       </div>
       <div class="header-actions">
-        <button class="btn btn-ghost" id="themeToggle" onclick="toggleTheme()">
+        <button class="btn btn-ghost" onclick="toggleTheme()">
           <i class="fas fa-moon" id="themeIcon"></i>
           <span id="themeLabel">Dark</span>
         </button>
@@ -112,7 +101,7 @@ textarea#questionInput { min-height: 140px; font-size: 15px; }
       <div class="card span2">
         <div class="card-header"><h2><i class="fas fa-question-circle" style="color:var(--accent)"></i> Ask a Coding Question</h2></div>
         <div class="card-body">
-          <div class="instructions-box"><i class="fas fa-info-circle"></i> Ask any coding question. The AI is a strict coding instructor — off-topic questions will be handled accordingly!</div>
+          <div class="instructions-box"><i class="fas fa-info-circle"></i> Ask any coding question — the AI is a strict coding instructor!</div>
           <div style="margin-bottom:16px">
             <label class="form-label"><i class="fas fa-terminal"></i> Your Question</label>
             <textarea id="questionInput" class="input" placeholder="e.g. Explain binary search in Python, What is a closure in JS?"></textarea>
@@ -127,10 +116,19 @@ textarea#questionInput { min-height: 140px; font-size: 15px; }
       <div class="card span2">
         <div class="card-header"><h2><i class="fas fa-graduation-cap" style="color:var(--success)"></i> Instructor's Response</h2></div>
         <div class="card-body">
-          <div class="loading" id="loadingIndicator">
-            <div class="spinner"></div>
-            <p style="color:var(--muted);font-size:14px">Thinking...</p>
+
+          <!-- Skeleton loader -->
+          <div class="skeleton-wrap" id="skeletonLoader">
+            <div class="skeleton-line s-medium"></div>
+            <div class="skeleton-line s-long"></div>
+            <div class="skeleton-line s-short"></div>
+            <div class="skeleton-line s-long"></div>
+            <div class="skeleton-line s-code"></div>
+            <div class="skeleton-line s-medium"></div>
+            <div class="skeleton-line s-long"></div>
+            <div class="skeleton-line s-short"></div>
           </div>
+
           <div class="output-wrap">
             <button class="copy-btn" onclick="copyOutput()"><i class="fas fa-copy"></i></button>
             <div id="outputArea">
@@ -146,96 +144,109 @@ textarea#questionInput { min-height: 140px; font-size: 15px; }
 </div>
 
 <button id="topBtn">↑</button>
-
+<script src="toast.js"></script>
 <script>
-// ── Auth guard ─────────────────────────────────────────────
-const user = JSON.parse(localStorage.getItem('cb_current_user') || 'null');
-if (!user) window.location.href = 'login.html';
+// ── Auth ───────────────────────────────────────────────────
+const user = JSON.parse(localStorage.getItem('cb_current_user')||'null');
+if (!user) window.location.href='login.html';
 
-function logout() {
+function logout(){
   localStorage.removeItem('cb_current_user');
-  window.location.href = 'login.html';
+  Toast.info('Logged out successfully');
+  setTimeout(()=>window.location.href='login.html', 800);
 }
 
-// ── Theme toggle ───────────────────────────────────────────
-function applyTheme(mode) {
-  document.body.classList.toggle('light', mode === 'light');
-  document.getElementById('themeIcon').className  = mode === 'light' ? 'fas fa-sun' : 'fas fa-moon';
-  document.getElementById('themeLabel').textContent = mode === 'light' ? 'Light' : 'Dark';
+// ── Theme ──────────────────────────────────────────────────
+function applyTheme(mode){
+  document.body.classList.toggle('light', mode==='light');
+  document.getElementById('themeIcon').className  = mode==='light' ? 'fas fa-sun' : 'fas fa-moon';
+  document.getElementById('themeLabel').textContent = mode==='light' ? 'Light' : 'Dark';
   localStorage.setItem('cb_theme', mode);
 }
-function toggleTheme() {
-  const current = localStorage.getItem('cb_theme') || 'dark';
-  applyTheme(current === 'dark' ? 'light' : 'dark');
+function toggleTheme(){
+  const cur = localStorage.getItem('cb_theme')||'dark';
+  const next = cur==='dark'?'light':'dark';
+  applyTheme(next);
+  Toast.info(`Switched to ${next} mode`);
 }
-applyTheme(localStorage.getItem('cb_theme') || 'dark');
+applyTheme(localStorage.getItem('cb_theme')||'dark');
 
 // ── Stats ──────────────────────────────────────────────────
-const history = JSON.parse(localStorage.getItem('questionHistory') || '[]');
+const history = JSON.parse(localStorage.getItem('questionHistory')||'[]');
 document.getElementById('statQuestions').textContent = history.length;
 
 // ── Ask ────────────────────────────────────────────────────
 const questionInput    = document.getElementById('questionInput');
 const askButton        = document.getElementById('askButton');
 const outputArea       = document.getElementById('outputArea');
-const loadingIndicator = document.getElementById('loadingIndicator');
+const skeletonLoader   = document.getElementById('skeletonLoader');
 
 askButton.addEventListener('click', async () => {
   const question = questionInput.value.trim();
-  if (!question) {
-    outputArea.innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> Please enter a question first!</div>';
+  if (!question){
+    Toast.warning('Please enter a coding question first!');
+    questionInput.focus();
     return;
   }
 
-  outputArea.innerHTML = '';
-  loadingIndicator.style.display = 'block';
+  // Show skeleton, hide output
+  outputArea.style.display  = 'none';
+  skeletonLoader.style.display = 'flex';
   askButton.disabled = true;
+  askButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Thinking...';
 
-  let h = JSON.parse(localStorage.getItem('questionHistory') || '[]');
+  // Save to history
+  let h = JSON.parse(localStorage.getItem('questionHistory')||'[]');
   h.push(question);
   localStorage.setItem('questionHistory', JSON.stringify(h));
   document.getElementById('statQuestions').textContent = h.length;
 
   try {
-    const response = await fetch('/api/ask', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question }),
+    const response = await fetch('/api/ask',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({question}),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Server error');
+    if (!response.ok) throw new Error(data.error||'Server error');
 
     let text = data.answer;
-    text = text.replace(/(```[\s\S]*?```)/g, m => {
+    text = text.replace(/(```[\s\S]*?```)/g, m=>{
       const code = m.replace(/```[\w]*\n?/g,'').replace(/```/g,'');
       return `<pre><code>${code}</code></pre>`;
-    }).replace(/`([^`]+)`/g, '<code>$1</code>');
+    }).replace(/`([^`]+)`/g,'<code>$1</code>');
 
     outputArea.innerHTML = text.split('\n\n').filter(p=>p.trim()).map(p=>`<p>${p}</p>`).join('');
-  } catch (err) {
-    outputArea.innerHTML = `<div class="alert alert-error"><i class="fas fa-bug"></i> ${err.message}</div>`;
+    Toast.success('Response ready!');
+
+  } catch(err){
+    outputArea.innerHTML=`<div class="alert alert-error"><i class="fas fa-bug"></i> ${err.message}</div>`;
+    Toast.error('Failed to get response. Try again.');
   } finally {
     askButton.disabled = false;
-    loadingIndicator.style.display = 'none';
+    askButton.innerHTML = '<i class="fas fa-paper-plane"></i> Ask AI CodeBuddy';
+    skeletonLoader.style.display = 'none';
+    outputArea.style.display = 'block';
   }
 });
 
-questionInput.addEventListener('keypress', e => {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); askButton.click(); }
+questionInput.addEventListener('keypress', e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askButton.click();}
 });
 
-function copyOutput() {
-  navigator.clipboard.writeText(outputArea.innerText).then(() => {
-    const btn = document.querySelector('.copy-btn');
-    btn.innerHTML = '<i class="fas fa-check"></i>';
-    setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i>', 1500);
+function copyOutput(){
+  navigator.clipboard.writeText(outputArea.innerText).then(()=>{
+    const btn=document.querySelector('.copy-btn');
+    btn.innerHTML='<i class="fas fa-check"></i>';
+    Toast.success('Response copied to clipboard!');
+    setTimeout(()=>btn.innerHTML='<i class="fas fa-copy"></i>',1500);
   });
 }
 
 // ── Scroll to top ──────────────────────────────────────────
-const topBtn = document.getElementById('topBtn');
-window.addEventListener('scroll', () => topBtn.style.display = scrollY > 80 ? 'block' : 'none');
-topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+const topBtn=document.getElementById('topBtn');
+window.addEventListener('scroll',()=>topBtn.style.display=scrollY>80?'block':'none');
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
 </body>
 </html>

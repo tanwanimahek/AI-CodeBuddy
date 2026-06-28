@@ -104,11 +104,8 @@ document.getElementById('settingName').value  = user.name  || '';
 document.getElementById('settingEmail').value = user.email || '';
 
 function showMsg(id, msg, type) {
-  const el = document.getElementById(id);
-  el.className = `alert alert-${type}`;
-  el.innerHTML = `<i class="fas fa-${type==='error'?'exclamation-circle':'check-circle'}"></i> ${msg}`;
-  el.style.display = 'flex';
-  setTimeout(()=>el.style.display='none', 3000);
+  if(type === 'error') Toast.error(msg);
+  else Toast.success(msg);
 }
 
 function saveAccount() {
@@ -148,5 +145,6 @@ function setTheme(mode) {
 const saved = localStorage.getItem('cb_theme')||'dark';
 setTheme(saved);
 </script>
+<script src="toast.js"></script>
 </body>
 </html>
