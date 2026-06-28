@@ -228,8 +228,7 @@ function toggleTheme(){
 applyTheme(localStorage.getItem('cb_theme')||'dark');
 
 // ── Stats ──────────────────────────────────────────────────
-const history = JSON.parse(localStorage.getItem('questionHistory')||'[]');
-document.getElementById('statQuestions').textContent = history.length;
+document.getElementById('statQuestions').textContent = localStorage.getItem('cb_total_questions') || '0';
 
 // ── Ask ────────────────────────────────────────────────────
 const questionInput    = document.getElementById('questionInput');
@@ -255,7 +254,10 @@ askButton.addEventListener('click', async () => {
   let h = JSON.parse(localStorage.getItem('questionHistory')||'[]');
   h.push(question);
   localStorage.setItem('questionHistory', JSON.stringify(h));
-  document.getElementById('statQuestions').textContent = h.length;
+  const total = parseInt(localStorage.getItem('cb_total_questions')||'0') + 1;
+  localStorage.setItem('cb_total_questions', total);
+  document.getElementById('statQuestions').textContent = total;
+  
 
   try {
     const response = await fetch('/api/ask',{

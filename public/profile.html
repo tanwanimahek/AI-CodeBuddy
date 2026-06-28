@@ -164,7 +164,7 @@ if (!user) window.location.href='login.html';
 // Load user data
 document.getElementById('nameField').innerText = user.name || 'Your Name';
 document.getElementById('avatarText').textContent = (user.name||'?')[0].toUpperCase();
-document.getElementById('statQ').textContent = (JSON.parse(localStorage.getItem('questionHistory')||'[]')).length;
+document.getElementById('statQ').textContent = localStorage.getItem('cb_total_questions') || '0';
 
 let editing = false;
 function toggleEdit() {
