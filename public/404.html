@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 — Page Not Found | AI CodeBuddy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="theme.css" />
+<style>
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 700px 400px at 70% 20%, rgba(126,111,255,0.1), transparent 60%),
+    radial-gradient(ellipse 500px 300px at 20% 80%, rgba(125,211,252,0.07), transparent 60%),
+    var(--bg);
+}
+
+.error-box {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 500px;
+}
+
+.error-code {
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+  letter-spacing: -4px;
+}
+
+.error-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+.error-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.error-desc {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 32px;
+}
+
+.error-code-snippet {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 32px;
+  text-align: left;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.error-code-snippet .kw  { color: var(--purple); }
+.error-code-snippet .fn  { color: var(--accent); }
+.error-code-snippet .str { color: var(--success); }
+.error-code-snippet .num { color: var(--warning); }
+.error-code-snippet .cm  { color: #475569; }
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.countdown {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+.countdown span { color: var(--primary); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="error-box">
+
+  <div class="error-icon">🤖</div>
+  <div class="error-code">404</div>
+  <div class="error-title">Page Not Found</div>
+  <div class="error-desc">
+    Looks like this page doesn't exist — or maybe it got lost in an infinite loop.
+    Even the AI couldn't find it!
+  </div>
+
+  <!-- Fun code snippet -->
+  <div class="error-code-snippet">
+    <span class="cm">// Searching for page...</span><br/>
+    <span class="kw">function</span> <span class="fn">findPage</span>(url) {<br/>
+    &nbsp;&nbsp;<span class="kw">if</span> (url === <span class="str">"???"</span>) {<br/>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> <span class="num">404</span>; <span class="cm">// not found 😢</span><br/>
+    &nbsp;&nbsp;}<br/>
+    }<br/>
+    <span class="fn">findPage</span>(<span class="str">"<span id="urlDisplay"></span>"</span>);
+  </div>
+
+  <div class="btn-row">
+    <a href="index.html" class="btn btn-primary"><i class="fas fa-home"></i> Go to Dashboard</a>
+    <button class="btn btn-ghost" onclick="history.back()"><i class="fas fa-arrow-left"></i> Go Back</button>
+  </div>
+
+  <div class="countdown">Auto-redirecting in <span id="timer">10</span>s...</div>
+
+</div>
+
+<script>
+// Show current URL in snippet
+document.getElementById('urlDisplay').textContent = window.location.pathname;
+
+// Apply saved theme
+const theme = localStorage.getItem('cb_theme') || 'dark';
+document.body.classList.toggle('light', theme === 'light');
+
+// Countdown redirect
+let seconds = 10;
+const timerEl = document.getElementById('timer');
+const interval = setInterval(() => {
+  seconds--;
+  timerEl.textContent = seconds;
+  if (seconds <= 0) {
+    clearInterval(interval);
+    window.location.href = 'index.html';
+  }
+}, 1000);
+</script>
+<script src="transitions.js"></script>
+</body>
+</html>

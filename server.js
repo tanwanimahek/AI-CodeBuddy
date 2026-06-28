@@ -81,6 +81,11 @@ app.post("/api/ask", async (req, res) => {
   }
 });
 
+// ─── 404 Handler ──────────────────────────────────────────────────────────────
+app.use((req, res) => {
+  res.status(404).sendFile(join(__dirname, 'public', '404.html'));
+});
+
 app.listen(PORT, () =>
   console.log(`✅ AI CodeBuddy server running at http://localhost:${PORT}`)
 );
