@@ -35,9 +35,65 @@ textarea#questionInput{min-height:140px;font-size:15px}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
 @media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.span2{grid-column:span 1}}
+
+/* ── Hamburger Menu ── */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 300;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--text);
+  transition: var(--transition);
+}
+.hamburger:hover { background: var(--card-hover); border-color: var(--primary); color: var(--primary); }
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 199;
+  backdrop-filter: blur(2px);
+}
+.sidebar-overlay.active { display: block; }
+
+@media (max-width: 560px) {
+  .hamburger { display: flex; }
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+    width: var(--sidebar-width) !important;
+    display: flex !important;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-logo .logo-text,
+  .nav-item span,
+  .sidebar-footer { display: flex !important; }
+  .nav-item { justify-content: flex-start !important; padding: 11px 14px !important; }
+  .main { margin-left: 0 !important; padding: 20px 16px !important; padding-top: 60px !important; }
+}
+
 </style>
 </head>
 <body>
+
+  <!-- Hamburger Button -->
+  <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
+    <i class="fas fa-bars" id="hamburgerIcon"></i>
+  </button>
+  <!-- Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
 <div class="app-layout">
   <aside class="sidebar">
     <div class="sidebar-logo">
@@ -248,5 +304,33 @@ const topBtn=document.getElementById('topBtn');
 window.addEventListener('scroll',()=>topBtn.style.display=scrollY>80?'block':'none');
 topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
+
+<script>
+function toggleSidebar() {
+  const sidebar  = document.querySelector('.sidebar');
+  const overlay  = document.getElementById('sidebarOverlay');
+  const icon     = document.getElementById('hamburgerIcon');
+  const isOpen   = sidebar.classList.contains('open');
+  if (isOpen) {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+    icon.className = 'fas fa-bars';
+  } else {
+    sidebar.classList.add('open');
+    overlay.classList.add('active');
+    icon.className = 'fas fa-times';
+  }
+}
+function closeSidebar() {
+  document.querySelector('.sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+  document.getElementById('hamburgerIcon').className = 'fas fa-bars';
+}
+// Close sidebar on nav click (mobile)
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', closeSidebar);
+});
+</script>
+
 </body>
 </html>
