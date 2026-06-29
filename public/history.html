@@ -1,92 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>History | AI CodeBuddy</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <link rel="stylesheet" href="theme.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="toast.js"></script>
 <style>
-.history-item {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
-  padding: 14px 18px; margin-bottom: 10px; font-size: 14px; color: var(--text);
-  display: flex; align-items: center; gap: 12px; transition: var(--transition);
-}
-.history-item:hover { border-color: var(--border-hover); background: var(--card-hover); }
-.history-item .num { color: var(--primary); font-weight: 700; font-size: 13px; min-width: 28px; }
-.history-item .q { flex: 1; }
-.search-wrap { position: relative; margin-bottom: 20px; }
-.search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-.search-wrap input { padding-left: 40px; }
-.empty { text-align: center; padding: 60px 20px; color: var(--muted); }
-.empty i { font-size: 48px; margin-bottom: 16px; opacity: 0.4; display: block; }
+.history-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:10px;font-size:14px;color:var(--text);display:flex;align-items:flex-start;gap:12px;transition:var(--transition)}
+.history-item:hover{border-color:var(--border-hover);background:var(--card-hover)}
+.history-item .num{color:var(--primary);font-weight:700;font-size:13px;min-width:28px;flex-shrink:0;margin-top:1px}
+.history-item .q{flex:1}
+.history-item .time{font-size:11px;color:var(--muted);flex-shrink:0;margin-top:2px}
+.search-wrap{position:relative;margin-bottom:20px}
+.search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search-wrap input{padding-left:40px}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty i{font-size:48px;margin-bottom:16px;opacity:0.4;display:block}
+.loading-history{text-align:center;padding:40px;color:var(--muted);font-size:14px}
 
-/* ── Hamburger Menu ── */
-.hamburger {
-  display: none;
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 300;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  color: var(--text);
-  transition: var(--transition);
+/* Hamburger */
+.hamburger{display:none;position:fixed;top:16px;left:16px;z-index:300;width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--border);cursor:pointer;align-items:center;justify-content:center;font-size:16px;color:var(--text);transition:var(--transition)}
+.hamburger:hover{background:var(--card-hover);border-color:var(--primary);color:var(--primary)}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:199;backdrop-filter:blur(2px)}
+.sidebar-overlay.active{display:block}
+@media(max-width:560px){
+  .hamburger{display:flex}
+  .sidebar{transform:translateX(-100%);transition:transform 0.28s ease;width:var(--sidebar-width)!important;display:flex!important}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-logo .logo-text,.nav-item span,.sidebar-footer{display:flex!important}
+  .nav-item{justify-content:flex-start!important;padding:11px 14px!important}
+  .main{margin-left:0!important;padding:20px 16px!important;padding-top:60px!important}
 }
-.hamburger:hover { background: var(--card-hover); border-color: var(--primary); color: var(--primary); }
-
-.sidebar-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: 199;
-  backdrop-filter: blur(2px);
-}
-.sidebar-overlay.active { display: block; }
-
-@media (max-width: 560px) {
-  .hamburger { display: flex; }
-  .sidebar {
-    transform: translateX(-100%);
-    transition: transform 0.28s ease;
-    width: var(--sidebar-width) !important;
-    display: flex !important;
-  }
-  .sidebar.open { transform: translateX(0); }
-  .sidebar-logo .logo-text,
-  .nav-item span,
-  .sidebar-footer { display: flex !important; }
-  .nav-item { justify-content: flex-start !important; padding: 11px 14px !important; }
-  .main { margin-left: 0 !important; padding: 20px 16px !important; padding-top: 60px !important; }
-}
-
 </style>
 </head>
 <body>
-
-  <!-- Hamburger Button -->
-  <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
-    <i class="fas fa-bars" id="hamburgerIcon"></i>
-  </button>
-  <!-- Overlay -->
-  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-
+<button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()"><i class="fas fa-bars" id="hamburgerIcon"></i></button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <div class="app-layout">
   <aside class="sidebar">
-    <div class="sidebar-logo">
-      <div class="logo-icon"><i class="fas fa-robot"></i></div>
-      <div class="logo-text">AI CodeBuddy</div>
-    </div>
+    <div class="sidebar-logo"><div class="logo-icon"><i class="fas fa-robot"></i></div><div class="logo-text">AI CodeBuddy</div></div>
     <nav class="sidebar-nav">
       <a href="index.html"      class="nav-item"><i class="fas fa-home"></i><span>Dashboard</span></a>
       <a href="history.html"    class="nav-item active"><i class="fas fa-history"></i><span>History</span></a>
@@ -96,128 +49,150 @@
     </nav>
     <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
   </aside>
-
   <main class="main">
     <div class="page-header">
-      <div>
-        <div class="page-title">History</div>
-        <div class="page-subtitle">All your past coding questions</div>
-      </div>
+      <div><div class="page-title">History</div><div class="page-subtitle">All your past coding questions — saved across devices</div></div>
       <div class="header-actions">
         <button class="btn btn-ghost" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
         <button class="btn btn-danger" onclick="clearHistory()"><i class="fas fa-trash"></i> Clear</button>
       </div>
     </div>
-
     <div class="card">
       <div class="card-body">
         <div class="search-wrap">
           <i class="fas fa-search"></i>
           <input type="text" class="input" id="searchInput" placeholder="Search your questions..." oninput="renderHistory()" />
         </div>
-        <div id="historyList"></div>
+        <div id="historyList"><div class="loading-history"><i class="fas fa-spinner fa-spin" style="margin-right:8px"></i>Loading history...</div></div>
       </div>
     </div>
   </main>
 </div>
 
+<script src="toast.js"></script>
 <script>
-const user = JSON.parse(localStorage.getItem('cb_current_user') || 'null');
-if (!user) window.location.href = 'login.html';
+function toggleSidebar(){
+  const s=document.querySelector('.sidebar'),o=document.getElementById('sidebarOverlay'),i=document.getElementById('hamburgerIcon');
+  const open=s.classList.contains('open');
+  s.classList.toggle('open',!open);o.classList.toggle('active',!open);
+  i.className=open?'fas fa-bars':'fas fa-times';
+}
+function closeSidebar(){
+  document.querySelector('.sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+  document.getElementById('hamburgerIcon').className='fas fa-bars';
+}
+document.querySelectorAll('.nav-item').forEach(i=>i.addEventListener('click',closeSidebar));
+</script>
 
-function getData() { return JSON.parse(localStorage.getItem('questionHistory') || '[]'); }
+<!-- Firebase + History Logic -->
+<script type="module">
+import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-function renderHistory() {
-  const query = document.getElementById('searchInput').value.toLowerCase();
-  const data  = getData().filter(q => q.toLowerCase().includes(query));
+const firebaseConfig = {
+  apiKey:            "AIzaSyAUY1mUXX_una0qaYWmhtllEH7M2SMUwKs",
+  authDomain:        "ai-codebuddy.firebaseapp.com",
+  projectId:         "ai-codebuddy",
+  storageBucket:     "ai-codebuddy.firebasestorage.app",
+  messagingSenderId: "676574113383",
+  appId:             "1:676574113383:web:e153c6321a26b2f8d5eec2"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let currentUID  = null;
+let historyData = [];
+
+// ── Auth guard ─────────────────────────────────────────────
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = 'login.html'; return; }
+  currentUID = user.uid;
+  await loadHistory();
+});
+
+// ── Load from server ───────────────────────────────────────
+async function loadHistory() {
+  try {
+    const res  = await fetch(`/api/history/${currentUID}`);
+    const data = await res.json();
+    historyData = data.history || [];
+    renderHistory();
+  } catch(e) {
+    document.getElementById('historyList').innerHTML =
+      `<div class="alert alert-error"><i class="fas fa-bug"></i> Failed to load history.</div>`;
+  }
+}
+
+// ── Render ─────────────────────────────────────────────────
+window.renderHistory = () => {
+  const query     = document.getElementById('searchInput').value.toLowerCase();
+  const filtered  = historyData.filter(h => h.question.toLowerCase().includes(query));
   const container = document.getElementById('historyList');
 
-  if (data.length === 0) {
+  if (filtered.length === 0) {
     container.innerHTML = `<div class="empty"><i class="fas fa-inbox"></i><p>${query ? 'No results found.' : 'No questions asked yet. Go ask something!'}</p></div>`;
     return;
   }
 
-  container.innerHTML = data.map((q, i) => `
+  container.innerHTML = [...filtered].reverse().map((h, i) => `
     <div class="history-item">
-      <span class="num">#${i + 1}</span>
-      <span class="q">${q}</span>
+      <span class="num">#${filtered.length - i}</span>
+      <span class="q">${h.question}</span>
+      <span class="time">${formatTime(h.timestamp)}</span>
     </div>
   `).join('');
+};
+
+function formatTime(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  return d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
 }
 
-function clearHistory() {
-  if (!localStorage.getItem('questionHistory')) return Toast.warning('History is already empty.');
-  localStorage.removeItem('questionHistory');
-  renderHistory();
-  Toast.success('History cleared!');
-}
+// ── Clear ──────────────────────────────────────────────────
+window.clearHistory = async () => {
+  if (!historyData.length) return Toast.warning('History is already empty.');
+  if (!confirm('Clear all history from server?')) return;
+  try {
+    await fetch(`/api/history/${currentUID}`, { method: 'DELETE' });
+    historyData = [];
+    renderHistory();
+    Toast.success('History cleared!');
+  } catch(e) {
+    Toast.error('Failed to clear history.');
+  }
+};
 
-function exportPDF() {
-  const data = getData();
-  if (data.length === 0) return Toast.warning('No history to export yet!');
-
+// ── Export PDF ─────────────────────────────────────────────
+window.exportPDF = () => {
+  if (!historyData.length) return Toast.warning('No history to export yet!');
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
-
-  doc.setFontSize(18);
-  doc.setTextColor(126, 111, 255);
+  doc.setFontSize(18); doc.setTextColor(126,111,255);
   doc.text('AI CodeBuddy - Question History', 14, 20);
-
-  doc.setFontSize(10);
-  doc.setTextColor(148, 163, 184);
+  doc.setFontSize(10); doc.setTextColor(148,163,184);
   doc.text(`Exported on ${new Date().toLocaleDateString()}`, 14, 28);
-
-  doc.setDrawColor(45, 55, 73);
-  doc.line(14, 32, 196, 32);
-
+  doc.setDrawColor(45,55,73); doc.line(14,32,196,32);
   let y = 42;
-  doc.setFontSize(12);
-  doc.setTextColor(226, 232, 240);
-
-  data.forEach((q, i) => {
+  doc.setFontSize(12); doc.setTextColor(226,232,240);
+  [...historyData].reverse().forEach((h, i) => {
     if (y > 270) { doc.addPage(); y = 20; }
-    doc.setTextColor(126, 111, 255);
-    doc.text(`${i + 1}.`, 14, y);
-    doc.setTextColor(226, 232, 240);
-    const lines = doc.splitTextToSize(q, 170);
-    doc.text(lines, 22, y);
-    y += lines.length * 7 + 4;
+    doc.setTextColor(126,111,255); doc.text(`${i+1}.`, 14, y);
+    doc.setTextColor(226,232,240);
+    const lines = doc.splitTextToSize(h.question, 170);
+    doc.text(lines, 22, y); y += lines.length * 7 + 4;
+    if (h.timestamp) {
+      doc.setFontSize(9); doc.setTextColor(100,116,139);
+      doc.text(formatTime(h.timestamp), 22, y); y += 6;
+      doc.setFontSize(12); doc.setTextColor(226,232,240);
+    }
   });
-
   doc.save('codebuddy-history.pdf');
   Toast.success('PDF exported successfully!');
-}
-
-renderHistory();
+};
 </script>
-
-<script>
-function toggleSidebar() {
-  const sidebar  = document.querySelector('.sidebar');
-  const overlay  = document.getElementById('sidebarOverlay');
-  const icon     = document.getElementById('hamburgerIcon');
-  const isOpen   = sidebar.classList.contains('open');
-  if (isOpen) {
-    sidebar.classList.remove('open');
-    overlay.classList.remove('active');
-    icon.className = 'fas fa-bars';
-  } else {
-    sidebar.classList.add('open');
-    overlay.classList.add('active');
-    icon.className = 'fas fa-times';
-  }
-}
-function closeSidebar() {
-  document.querySelector('.sidebar').classList.remove('open');
-  document.getElementById('sidebarOverlay').classList.remove('active');
-  document.getElementById('hamburgerIcon').className = 'fas fa-bars';
-}
-// Close sidebar on nav click (mobile)
-document.querySelectorAll('.nav-item').forEach(item => {
-  item.addEventListener('click', closeSidebar);
-});
-</script>
-
 <script src="transitions.js"></script>
 </body>
 </html>

@@ -156,11 +156,21 @@ askButton.addEventListener('click', async () => {
   if (!question){ Toast.warning('Please enter a coding question first!'); questionInput.focus(); return; }
   outputArea.style.display='none'; skeletonLoader.style.display='flex';
   askButton.disabled=true; askButton.innerHTML='<i class="fas fa-spinner fa-spin"></i> Thinking...';
+  // Save to localStorage
   let h = JSON.parse(localStorage.getItem('questionHistory')||'[]');
   h.push(question); localStorage.setItem('questionHistory', JSON.stringify(h));
   const total = parseInt(localStorage.getItem('cb_total_questions')||'0')+1;
   localStorage.setItem('cb_total_questions', total);
   document.getElementById('statQuestions').textContent = total;
+  // Also save to server (per user)
+  const currentUser = JSON.parse(localStorage.getItem('cb_current_user')||'null');
+  if (currentUser?.uid) {
+    fetch('/api/history', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uid: currentUser.uid, question })
+    }).catch(() => {}); // silent fail — don't block the main request
+  }
   try {
     const response = await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
     const data = await response.json();
