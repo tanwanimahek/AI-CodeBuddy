@@ -24,82 +24,32 @@ textarea#questionInput{min-height:140px;font-size:15px}
 .copy-btn{position:absolute;top:12px;right:12px;background:rgba(126,111,255,0.12);border:1px solid var(--border);color:var(--primary);border-radius:var(--radius-sm);padding:7px 10px;cursor:pointer;font-size:13px;transition:var(--transition)}
 .copy-btn:hover{background:rgba(126,111,255,0.25)}
 .instructions-box{background:rgba(126,111,255,0.07);border-left:3px solid var(--primary);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:20px;font-size:14px;color:var(--muted)}
-
-/* Skeleton loader */
 .skeleton-wrap{padding:22px;display:none;flex-direction:column;gap:12px}
 .skeleton-line{height:14px;background:linear-gradient(90deg,var(--surface) 25%,var(--card-hover) 50%,var(--surface) 75%);background-size:200% 100%;border-radius:6px;animation:shimmer 1.5s infinite}
-.skeleton-line.s-short{width:45%}
-.skeleton-line.s-medium{width:72%}
-.skeleton-line.s-long{width:100%}
+.skeleton-line.s-short{width:45%}.skeleton-line.s-medium{width:72%}.skeleton-line.s-long{width:100%}
 .skeleton-line.s-code{width:100%;height:80px;border-radius:8px;margin:6px 0}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
 @media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}.span2{grid-column:span 1}}
-
-/* ── Hamburger Menu ── */
-.hamburger {
-  display: none;
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 300;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  color: var(--text);
-  transition: var(--transition);
+.hamburger{display:none;position:fixed;top:16px;left:16px;z-index:300;width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--border);cursor:pointer;align-items:center;justify-content:center;font-size:16px;color:var(--text);transition:var(--transition)}
+.hamburger:hover{background:var(--card-hover);border-color:var(--primary);color:var(--primary)}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:199;backdrop-filter:blur(2px)}
+.sidebar-overlay.active{display:block}
+@media(max-width:560px){
+  .hamburger{display:flex}
+  .sidebar{transform:translateX(-100%);transition:transform 0.28s ease;width:var(--sidebar-width)!important;display:flex!important}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-logo .logo-text,.nav-item span,.sidebar-footer{display:flex!important}
+  .nav-item{justify-content:flex-start!important;padding:11px 14px!important}
+  .main{margin-left:0!important;padding:20px 16px!important;padding-top:60px!important}
 }
-.hamburger:hover { background: var(--card-hover); border-color: var(--primary); color: var(--primary); }
-
-.sidebar-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: 199;
-  backdrop-filter: blur(2px);
-}
-.sidebar-overlay.active { display: block; }
-
-@media (max-width: 560px) {
-  .hamburger { display: flex; }
-  .sidebar {
-    transform: translateX(-100%);
-    transition: transform 0.28s ease;
-    width: var(--sidebar-width) !important;
-    display: flex !important;
-  }
-  .sidebar.open { transform: translateX(0); }
-  .sidebar-logo .logo-text,
-  .nav-item span,
-  .sidebar-footer { display: flex !important; }
-  .nav-item { justify-content: flex-start !important; padding: 11px 14px !important; }
-  .main { margin-left: 0 !important; padding: 20px 16px !important; padding-top: 60px !important; }
-}
-
 </style>
 </head>
 <body>
-
-  <!-- Hamburger Button -->
-  <button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()">
-    <i class="fas fa-bars" id="hamburgerIcon"></i>
-  </button>
-  <!-- Overlay -->
-  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-
+<button class="hamburger" id="hamburgerBtn" onclick="toggleSidebar()"><i class="fas fa-bars" id="hamburgerIcon"></i></button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 <div class="app-layout">
   <aside class="sidebar">
-    <div class="sidebar-logo">
-      <div class="logo-icon"><i class="fas fa-robot"></i></div>
-      <div class="logo-text">AI CodeBuddy</div>
-    </div>
+    <div class="sidebar-logo"><div class="logo-icon"><i class="fas fa-robot"></i></div><div class="logo-text">AI CodeBuddy</div></div>
     <nav class="sidebar-nav">
       <a href="index.html"      class="nav-item active"><i class="fas fa-home"></i><span>Dashboard</span></a>
       <a href="history.html"    class="nav-item"><i class="fas fa-history"></i><span>History</span></a>
@@ -109,26 +59,16 @@ textarea#questionInput{min-height:140px;font-size:15px}
     </nav>
     <div class="sidebar-footer">Made with <span style="color:#ef4444">&#10084;</span> by Mahek</div>
   </aside>
-
   <main class="main">
     <div class="page-header">
-      <div>
-        <div class="page-title">Dashboard</div>
-        <div class="page-subtitle">Ask anything. Learn everything.</div>
-      </div>
+      <div><div class="page-title">Dashboard</div><div class="page-subtitle" id="welcomeMsg">Ask anything. Learn everything.</div></div>
       <div class="header-actions">
-        <button class="btn btn-ghost" onclick="toggleTheme()">
-          <i class="fas fa-moon" id="themeIcon"></i>
-          <span id="themeLabel">Dark</span>
-        </button>
+        <button class="btn btn-ghost" onclick="toggleTheme()"><i class="fas fa-moon" id="themeIcon"></i><span id="themeLabel">Dark</span></button>
         <a href="profile.html" class="btn btn-ghost"><i class="fas fa-user"></i><span>Profile</span></a>
         <button class="btn btn-ghost" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
       </div>
     </div>
-
     <div class="dashboard-grid">
-
-      <!-- Stats -->
       <div class="card">
         <div class="card-header"><h2><i class="fas fa-chart-bar" style="color:var(--primary)"></i> Your Stats</h2></div>
         <div class="card-body">
@@ -138,8 +78,6 @@ textarea#questionInput{min-height:140px;font-size:15px}
           </div>
         </div>
       </div>
-
-      <!-- Popular Topics -->
       <div class="card">
         <div class="card-header"><h2><i class="fas fa-fire" style="color:var(--warning)"></i> Popular Topics</h2></div>
         <div class="card-body">
@@ -152,8 +90,6 @@ textarea#questionInput{min-height:140px;font-size:15px}
           </ul>
         </div>
       </div>
-
-      <!-- Ask -->
       <div class="card span2">
         <div class="card-header"><h2><i class="fas fa-question-circle" style="color:var(--accent)"></i> Ask a Coding Question</h2></div>
         <div class="card-body">
@@ -167,24 +103,15 @@ textarea#questionInput{min-height:140px;font-size:15px}
           </button>
         </div>
       </div>
-
-      <!-- Output -->
       <div class="card span2">
         <div class="card-header"><h2><i class="fas fa-graduation-cap" style="color:var(--success)"></i> Instructor's Response</h2></div>
         <div class="card-body">
-
-          <!-- Skeleton loader -->
           <div class="skeleton-wrap" id="skeletonLoader">
-            <div class="skeleton-line s-medium"></div>
-            <div class="skeleton-line s-long"></div>
-            <div class="skeleton-line s-short"></div>
-            <div class="skeleton-line s-long"></div>
-            <div class="skeleton-line s-code"></div>
-            <div class="skeleton-line s-medium"></div>
-            <div class="skeleton-line s-long"></div>
-            <div class="skeleton-line s-short"></div>
+            <div class="skeleton-line s-medium"></div><div class="skeleton-line s-long"></div>
+            <div class="skeleton-line s-short"></div><div class="skeleton-line s-long"></div>
+            <div class="skeleton-line s-code"></div><div class="skeleton-line s-medium"></div>
+            <div class="skeleton-line s-long"></div><div class="skeleton-line s-short"></div>
           </div>
-
           <div class="output-wrap">
             <button class="copy-btn" onclick="copyOutput()"><i class="fas fa-copy"></i></button>
             <div id="outputArea">
@@ -194,103 +121,64 @@ textarea#questionInput{min-height:140px;font-size:15px}
           </div>
         </div>
       </div>
-
     </div>
   </main>
 </div>
-
 <button id="topBtn">↑</button>
+
 <script src="toast.js"></script>
 <script>
-// ── Auth ───────────────────────────────────────────────────
-const user = JSON.parse(localStorage.getItem('cb_current_user')||'null');
-if (!user) window.location.href='login.html';
-
-function logout(){
-  localStorage.removeItem('cb_current_user');
-  Toast.info('Logged out successfully');
-  setTimeout(()=>window.location.href='login.html', 800);
-}
-
 // ── Theme ──────────────────────────────────────────────────
 function applyTheme(mode){
   document.body.classList.toggle('light', mode==='light');
-  document.getElementById('themeIcon').className  = mode==='light' ? 'fas fa-sun' : 'fas fa-moon';
+  document.getElementById('themeIcon').className   = mode==='light' ? 'fas fa-sun' : 'fas fa-moon';
   document.getElementById('themeLabel').textContent = mode==='light' ? 'Light' : 'Dark';
   localStorage.setItem('cb_theme', mode);
 }
 function toggleTheme(){
-  const cur = localStorage.getItem('cb_theme')||'dark';
-  const next = cur==='dark'?'light':'dark';
+  const next = (localStorage.getItem('cb_theme')||'dark')==='dark' ? 'light' : 'dark';
   applyTheme(next);
   Toast.info(`Switched to ${next} mode`);
 }
 applyTheme(localStorage.getItem('cb_theme')||'dark');
 
 // ── Stats ──────────────────────────────────────────────────
-document.getElementById('statQuestions').textContent = localStorage.getItem('cb_total_questions') || '0';
+document.getElementById('statQuestions').textContent = localStorage.getItem('cb_total_questions')||'0';
 
 // ── Ask ────────────────────────────────────────────────────
-const questionInput    = document.getElementById('questionInput');
-const askButton        = document.getElementById('askButton');
-const outputArea       = document.getElementById('outputArea');
-const skeletonLoader   = document.getElementById('skeletonLoader');
+const questionInput  = document.getElementById('questionInput');
+const askButton      = document.getElementById('askButton');
+const outputArea     = document.getElementById('outputArea');
+const skeletonLoader = document.getElementById('skeletonLoader');
 
 askButton.addEventListener('click', async () => {
   const question = questionInput.value.trim();
-  if (!question){
-    Toast.warning('Please enter a coding question first!');
-    questionInput.focus();
-    return;
-  }
-
-  // Show skeleton, hide output
-  outputArea.style.display  = 'none';
-  skeletonLoader.style.display = 'flex';
-  askButton.disabled = true;
-  askButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Thinking...';
-
-  // Save to history
+  if (!question){ Toast.warning('Please enter a coding question first!'); questionInput.focus(); return; }
+  outputArea.style.display='none'; skeletonLoader.style.display='flex';
+  askButton.disabled=true; askButton.innerHTML='<i class="fas fa-spinner fa-spin"></i> Thinking...';
   let h = JSON.parse(localStorage.getItem('questionHistory')||'[]');
-  h.push(question);
-  localStorage.setItem('questionHistory', JSON.stringify(h));
-  const total = parseInt(localStorage.getItem('cb_total_questions')||'0') + 1;
+  h.push(question); localStorage.setItem('questionHistory', JSON.stringify(h));
+  const total = parseInt(localStorage.getItem('cb_total_questions')||'0')+1;
   localStorage.setItem('cb_total_questions', total);
   document.getElementById('statQuestions').textContent = total;
-  
-
   try {
-    const response = await fetch('/api/ask',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({question}),
-    });
+    const response = await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
     const data = await response.json();
     if (!response.ok) throw new Error(data.error||'Server error');
-
     let text = data.answer;
-    text = text.replace(/(```[\s\S]*?```)/g, m=>{
-      const code = m.replace(/```[\w]*\n?/g,'').replace(/```/g,'');
-      return `<pre><code>${code}</code></pre>`;
-    }).replace(/`([^`]+)`/g,'<code>$1</code>');
-
+    text = text.replace(/(```[\s\S]*?```)/g, m=>`<pre><code>${m.replace(/```[\w]*\n?/g,'').replace(/```/g,'')}</code></pre>`).replace(/`([^`]+)`/g,'<code>$1</code>');
     outputArea.innerHTML = text.split('\n\n').filter(p=>p.trim()).map(p=>`<p>${p}</p>`).join('');
     Toast.success('Response ready!');
-
   } catch(err){
     outputArea.innerHTML=`<div class="alert alert-error"><i class="fas fa-bug"></i> ${err.message}</div>`;
     Toast.error('Failed to get response. Try again.');
   } finally {
-    askButton.disabled = false;
-    askButton.innerHTML = '<i class="fas fa-paper-plane"></i> Ask AI CodeBuddy';
-    skeletonLoader.style.display = 'none';
-    outputArea.style.display = 'block';
+    askButton.disabled=false; askButton.innerHTML='<i class="fas fa-paper-plane"></i> Ask AI CodeBuddy';
+    skeletonLoader.style.display='none'; outputArea.style.display='block';
   }
 });
 
-questionInput.addEventListener('keypress', e=>{
-  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askButton.click();}
-});
+questionInput.addEventListener('keypress',e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askButton.click();} });
 
 function copyOutput(){
   navigator.clipboard.writeText(outputArea.innerText).then(()=>{
@@ -301,39 +189,63 @@ function copyOutput(){
   });
 }
 
+// ── Hamburger ──────────────────────────────────────────────
+function toggleSidebar(){
+  const s=document.querySelector('.sidebar'),o=document.getElementById('sidebarOverlay'),i=document.getElementById('hamburgerIcon');
+  const open=s.classList.contains('open');
+  s.classList.toggle('open',!open); o.classList.toggle('active',!open);
+  i.className=open?'fas fa-bars':'fas fa-times';
+}
+function closeSidebar(){
+  document.querySelector('.sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+  document.getElementById('hamburgerIcon').className='fas fa-bars';
+}
+document.querySelectorAll('.nav-item').forEach(i=>i.addEventListener('click',closeSidebar));
+
 // ── Scroll to top ──────────────────────────────────────────
 const topBtn=document.getElementById('topBtn');
 window.addEventListener('scroll',()=>topBtn.style.display=scrollY>80?'block':'none');
 topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
 
-<script>
-function toggleSidebar() {
-  const sidebar  = document.querySelector('.sidebar');
-  const overlay  = document.getElementById('sidebarOverlay');
-  const icon     = document.getElementById('hamburgerIcon');
-  const isOpen   = sidebar.classList.contains('open');
-  if (isOpen) {
-    sidebar.classList.remove('open');
-    overlay.classList.remove('active');
-    icon.className = 'fas fa-bars';
-  } else {
-    sidebar.classList.add('open');
-    overlay.classList.add('active');
-    icon.className = 'fas fa-times';
-  }
-}
-function closeSidebar() {
-  document.querySelector('.sidebar').classList.remove('open');
-  document.getElementById('sidebarOverlay').classList.remove('active');
-  document.getElementById('hamburgerIcon').className = 'fas fa-bars';
-}
-// Close sidebar on nav click (mobile)
-document.querySelectorAll('.nav-item').forEach(item => {
-  item.addEventListener('click', closeSidebar);
-});
-</script>
+<!-- Firebase Auth Guard + Logout -->
+<script type="module">
+import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
+const firebaseConfig = {
+  apiKey:            "AIzaSyAUY1mUXX_una0qaYWmhtllEH7M2SMUwKs",
+  authDomain:        "ai-codebuddy.firebaseapp.com",
+  projectId:         "ai-codebuddy",
+  storageBucket:     "ai-codebuddy.firebasestorage.app",
+  messagingSenderId: "676574113383",
+  appId:             "1:676574113383:web:e153c6321a26b2f8d5eec2"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.href = 'login.html';
+  } else {
+    // Show welcome with user's name
+    const name = user.displayName || user.email.split('@')[0];
+    document.getElementById('welcomeMsg').textContent = `Welcome back, ${name}! 👋`;
+    localStorage.setItem('cb_current_user', JSON.stringify({
+      name, email: user.email, uid: user.uid, photo: user.photoURL || null
+    }));
+  }
+});
+
+window.logout = async () => {
+  await signOut(auth);
+  localStorage.removeItem('cb_current_user');
+  Toast.info('Logged out successfully');
+  setTimeout(() => window.location.href = 'login.html', 800);
+};
+</script>
 <script src="transitions.js"></script>
 </body>
 </html>
