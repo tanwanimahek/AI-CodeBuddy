@@ -1,4 +1,4 @@
-# 🤖 AI CodeBuddy — Your Personal AI-Powered Coding Tutor
+# 🤖 AI CodeBuddy - Your Personal AI-Powered Coding Tutor
 
 > An intelligent, full-stack coding assistant powered by **Google Gemini 2.5 Flash** with a secure Node.js backend, interactive DSA visualizer, and a clean unified UI.
 
