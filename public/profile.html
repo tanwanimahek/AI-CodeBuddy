@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Profile | AI CodeBuddy</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <link rel="stylesheet" href="theme.css" />
@@ -164,7 +165,7 @@ if (!user) window.location.href='login.html';
 // Load user data
 document.getElementById('nameField').innerText = user.name || 'Your Name';
 document.getElementById('avatarText').textContent = (user.name||'?')[0].toUpperCase();
-document.getElementById('statQ').textContent = localStorage.getItem('cb_total_questions') || '0';
+document.getElementById('statQ').textContent = (JSON.parse(localStorage.getItem('questionHistory')||'[]')).length;
 
 let editing = false;
 function toggleEdit() {
