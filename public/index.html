@@ -182,7 +182,11 @@ askButton.addEventListener('click', async () => {
     Toast.success('Response ready!');
   } catch(err){
     outputArea.innerHTML=`<div class="alert alert-error"><i class="fas fa-bug"></i> ${err.message}</div>`;
-    Toast.error('Failed to get response. Try again.');
+    if(err.message.includes('Too many requests')) {
+      Toast.warning(err.message);
+    } else {
+      Toast.error('Failed to get response. Try again.');
+    }
   } finally {
     askButton.disabled=false; askButton.innerHTML='<i class="fas fa-paper-plane"></i> Ask AI CodeBuddy';
     skeletonLoader.style.display='none'; outputArea.style.display='block';

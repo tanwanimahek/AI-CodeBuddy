@@ -18,59 +18,99 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(join(__dirname, "public")));
 
-// ─── History File Path ─────────────────────────────────────
-const DATA_DIR      = join(__dirname, "data");
-const HISTORY_FILE  = join(DATA_DIR, "history.json");
+// ─── Rate Limiter (no extra package needed) ────────────────
+// Stores: { ip: { count, resetTime } }
+const rateLimitMap = new Map();
 
-// Create data folder if it doesn't exist
+const RATE_LIMIT = {
+  windowMs:  60 * 1000,  // 1 minute window
+  maxAsk:    10,         // max 10 AI questions per minute per IP
+  maxHistory: 30,        // max 30 history requests per minute per IP
+};
+
+function rateLimit(maxRequests) {
+  return (req, res, next) => {
+    const ip  = req.ip || req.headers['x-forwarded-for'] || 'unknown';
+    const key = `${ip}:${req.path}`;
+    const now = Date.now();
+
+    if (!rateLimitMap.has(key)) {
+      rateLimitMap.set(key, { count: 1, resetTime: now + RATE_LIMIT.windowMs });
+      return next();
+    }
+
+    const entry = rateLimitMap.get(key);
+
+    // Reset window if expired
+    if (now > entry.resetTime) {
+      entry.count     = 1;
+      entry.resetTime = now + RATE_LIMIT.windowMs;
+      return next();
+    }
+
+    // Check limit
+    if (entry.count >= maxRequests) {
+      const retryAfter = Math.ceil((entry.resetTime - now) / 1000);
+      return res.status(429).json({
+        error: `Too many requests. Please wait ${retryAfter} seconds before trying again.`,
+        retryAfter
+      });
+    }
+
+    entry.count++;
+    next();
+  };
+}
+
+// Clean up old entries every 5 minutes to prevent memory leak
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of rateLimitMap.entries()) {
+    if (now > entry.resetTime) rateLimitMap.delete(key);
+  }
+}, 5 * 60 * 1000);
+
+// ─── History File ──────────────────────────────────────────
+const DATA_DIR     = join(__dirname, "data");
+const HISTORY_FILE = join(DATA_DIR, "history.json");
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR);
 if (!fs.existsSync(HISTORY_FILE)) fs.writeFileSync(HISTORY_FILE, JSON.stringify({}));
 
-// ─── History Helpers ───────────────────────────────────────
 function readHistory() {
   try { return JSON.parse(fs.readFileSync(HISTORY_FILE, "utf8")); }
   catch { return {}; }
 }
-
 function writeHistory(data) {
   fs.writeFileSync(HISTORY_FILE, JSON.stringify(data, null, 2));
 }
 
 // ─── History Routes ────────────────────────────────────────
-
-// GET /api/history/:uid — get history for a user
-app.get("/api/history/:uid", (req, res) => {
+app.get("/api/history/:uid", rateLimit(RATE_LIMIT.maxHistory), (req, res) => {
   const all     = readHistory();
   const history = all[req.params.uid] || [];
   res.json({ history });
 });
 
-// POST /api/history — save a question
-app.post("/api/history", (req, res) => {
+app.post("/api/history", rateLimit(RATE_LIMIT.maxHistory), (req, res) => {
   const { uid, question } = req.body;
   if (!uid || !question) return res.status(400).json({ error: "uid and question required" });
-
   const all = readHistory();
   if (!all[uid]) all[uid] = [];
   all[uid].push({ question, timestamp: new Date().toISOString() });
-
-  // keep max 200 per user
   if (all[uid].length > 200) all[uid] = all[uid].slice(-200);
-
   writeHistory(all);
   res.json({ success: true, total: all[uid].length });
 });
 
-// DELETE /api/history/:uid — clear history for a user
-app.delete("/api/history/:uid", (req, res) => {
+app.delete("/api/history/:uid", rateLimit(RATE_LIMIT.maxHistory), (req, res) => {
   const all = readHistory();
   all[req.params.uid] = [];
   writeHistory(all);
   res.json({ success: true });
 });
 
-// ─── Gemini Proxy ──────────────────────────────────────────
-app.post("/api/ask", async (req, res) => {
+// ─── Gemini Proxy (rate limited) ──────────────────────────
+app.post("/api/ask", rateLimit(RATE_LIMIT.maxAsk), async (req, res) => {
   const { question } = req.body;
   if (!question || typeof question !== "string" || !question.trim())
     return res.status(400).json({ error: "Question is required." });
