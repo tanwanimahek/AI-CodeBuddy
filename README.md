@@ -1,6 +1,6 @@
-# 🤖 AI CodeBuddy - Your Personal AI-Powered Coding Tutor
+# 🤖 AI CodeBuddy — Your Personal AI-Powered Coding Tutor
 
-> An intelligent, full-stack coding assistant powered by **Google Gemini 2.5 Flash** with a secure Node.js backend, interactive DSA visualizer, and a clean unified UI.
+> A full-stack AI coding assistant powered by **Google Gemini 2.5 Flash**, with Firebase Authentication, secure Node.js backend, interactive DSA playground, server-side history, rate limiting, and 16 passing unit tests.
 
 ## 🌐 Live Demo
 👉 **[https://ai-codebuddy-production.up.railway.app](https://ai-codebuddy-production.up.railway.app)**
@@ -9,17 +9,26 @@
 
 ## ✨ Features
 
-- 🤖 **AI Chatbot** — Ask any coding question and get detailed explanations powered by Gemini 2.5 Flash
-- 🔐 **Secure Backend Proxy** — API key hidden server-side using Node.js/Express, never exposed to the client
-- 🔑 **Login / Signup** — User authentication with localStorage-based session management
+- 🤖 **AI Chatbot** — Ask any coding question, get detailed explanations powered by Gemini 2.5 Flash
+- 🔐 **Secure Backend Proxy** — API key hidden server-side using Node.js/Express, never exposed to client
+- 🔑 **Firebase Authentication** — Real login/signup with email+password and Google Sign-In, password reset via email
 - 🌙 **Dark / Light Mode** — Theme toggle that persists across all pages
-- 📊 **Sorting Visualizer** — Animate Bubble, Selection & Insertion Sort with pause/resume, live stats and complexity info
+- 📊 **Sorting Visualizer** — Animate Bubble, Selection, Insertion, Merge & Quick Sort with pause/resume, live stats and complexity info
+- 🧱 **Stack Playground** — Push, pop, peek with real-time animation and operation log
+- 🔄 **Queue Simulator** — Enqueue, dequeue with FIFO animation, front/rear pointers and operation log
+- 🧠 **AI Code Explainer** — Paste any code and get explanation, complexity analysis, bug detection or optimization — 4 modes powered by Gemini
 - 📚 **Tutorials Page** — Step-by-step guides with progress tracking for different skill levels
-- 🧪 **Playground** — Interactive tools to visualize and practice DSA concepts
-- 📜 **Question History** — All past questions saved locally with search and **PDF export**
+- 📜 **Question History** — Saved server-side per user with timestamps, search and PDF export
 - 👤 **Profile Page** — Avatar upload, editable fields, DSA progress bars, profile completion tracker
-- ⚙️ **Settings** — Change password, update account info, notification preferences
-- 📱 **Responsive Design** — Works across desktop, tablet and mobile
+- ⚙️ **Settings** — Change password, update account info, theme toggle, notification preferences
+- 🍞 **Toast Notifications** — Smooth popup toasts replacing all browser alerts
+- 💀 **Skeleton Loaders** — Shimmer loading effect while AI generates response
+- 📱 **Responsive Design** — Mobile hamburger menu, works across all screen sizes
+- 🎬 **Page Transitions** — Smooth fade animations between pages
+- 🚫 **404 Page** — Custom not-found page with auto-redirect countdown
+- ⚡ **Rate Limiting** — 10 AI requests per minute per IP, prevents API abuse
+- 🧪 **Unit Tests** — 16 passing tests covering all API routes using Node.js built-in test runner
+- 🎨 **Custom Favicon** — Robot icon across all pages and devices
 
 ---
 
@@ -30,9 +39,11 @@
 | Frontend | HTML5, CSS3, JavaScript (ES6+) |
 | Backend | Node.js, Express.js |
 | AI Model | Google Gemini 2.5 Flash (via REST API) |
+| Authentication | Firebase Auth (Email/Password + Google) |
 | Deployment | Railway |
-| Storage | localStorage (client-side) |
+| History Storage | Server-side JSON file per user |
 | PDF Export | jsPDF |
+| Testing | Node.js built-in test runner |
 
 ---
 
@@ -40,20 +51,30 @@
 
 ```
 📁 AI-CodeBuddy/
-├── 📄 server.js              ← Express backend proxy (hides API key)
+├── 📄 server.js                    ← Express backend + API proxy + rate limiting
+├── 📄 server.test.js               ← 16 unit tests (npm test)
 ├── 📄 package.json
-├── 📄 .env                   ← API key (never committed)
+├── 📄 .env                         ← API key (never committed)
 ├── 📄 .gitignore
+├── 📁 data/
+│   └── 📄 history.json             ← Server-side history per user
 └── 📁 public/
-    ├── 📄 index.html          ← Dashboard + AI Chatbot
-    ├── 📄 login.html          ← Login / Signup
-    ├── 📄 history.html        ← Question history + PDF export
-    ├── 📄 tutorial.html       ← Tutorials with progress
-    ├── 📄 playground.html     ← DSA playground hub
-    ├── 📄 sorting-visualizer.html ← Interactive sorting visualizer
-    ├── 📄 profile.html        ← User profile
-    ├── 📄 settings.html       ← App settings
-    └── 📄 theme.css           ← Unified design system
+    ├── 📄 index.html               ← Dashboard + AI Chatbot
+    ├── 📄 login.html               ← Firebase Login / Signup / Google Sign-In
+    ├── 📄 history.html             ← Question history + search + PDF export
+    ├── 📄 tutorial.html            ← Tutorials with progress tracking
+    ├── 📄 playground.html          ← DSA playground hub
+    ├── 📄 sorting-visualizer.html  ← 5 sorting algorithms visualizer
+    ├── 📄 stack-playground.html    ← Stack data structure visualizer
+    ├── 📄 queue-simulator.html     ← Queue data structure visualizer
+    ├── 📄 code-explainer.html      ← AI Code Explainer (4 modes)
+    ├── 📄 profile.html             ← User profile
+    ├── 📄 settings.html            ← App settings
+    ├── 📄 404.html                 ← Custom 404 page
+    ├── 📄 theme.css                ← Unified design system
+    ├── 📄 toast.js                 ← Global toast notification system
+    ├── 📄 transitions.js           ← Smooth page transitions
+    └── 📄 favicon.svg              ← Custom robot favicon
 ```
 
 ---
@@ -87,6 +108,27 @@ node server.js
 http://localhost:3000
 ```
 
+**6. Run unit tests** (server must be running):
+```bash
+npm test
+```
+
+---
+
+## 🧪 Unit Tests
+
+16 tests across 5 test suites — all passing:
+
+```
+✅ API — /api/ask          (3 tests)
+✅ API — /api/history      (8 tests)
+✅ API — Rate Limiting     (1 test)
+✅ API — 404 Handler       (1 test)
+✅ Static Files            (3 tests)
+
+tests 16 | pass 16 | fail 0
+```
+
 ---
 
 ## 💬 Example Prompts
@@ -99,20 +141,24 @@ http://localhost:3000
 
 ---
 
-
 ## 🗺️ Roadmap
 
 - [x] AI-powered coding chatbot
-- [x] Secure backend proxy
-- [x] Login / Signup
+- [x] Secure backend proxy (API key never exposed)
+- [x] Firebase Authentication (Email + Google Sign-In)
 - [x] Dark / Light mode
-- [x] Sorting Visualizer (Bubble, Selection, Insertion)
-- [x] PDF history export
+- [x] Sorting Visualizer (Bubble, Selection, Insertion, Merge, Quick)
+- [x] Stack Playground & Queue Simulator
+- [x] AI Code Explainer (Explain, Complexity, Debug, Optimize)
+- [x] Server-side history per user with timestamps
+- [x] Toast notifications & skeleton loaders
+- [x] Mobile responsive with hamburger menu
+- [x] Rate limiting (10 req/min per IP)
+- [x] 16 unit tests — all passing
+- [x] Custom favicon & 404 page
 - [x] Deployed on Railway
-- [ ] Merge Sort & Quick Sort visualizer
-- [ ] AI Code Explainer
-- [ ] Stack & Queue visualizer
-- [ ] Firebase authentication
+- [ ] Firebase Firestore for scalable history
+- [ ] More DSA visualizers (BFS, DFS, Binary Tree)
 
 ---
 
