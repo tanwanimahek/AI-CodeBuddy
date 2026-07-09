@@ -1,4 +1,4 @@
-# 🤖 AI CodeBuddy — Your Personal AI-Powered Coding Tutor
+# 🤖 AI CodeBuddy - Your Personal AI-Powered Coding Tutor
 
 > A full-stack AI coding assistant powered by **Google Gemini 2.5 Flash**, with Firebase Authentication, secure Node.js backend, interactive DSA playground, server-side history, rate limiting, and 16 passing unit tests.
 
@@ -154,7 +154,7 @@ tests 16 | pass 16 | fail 0
 - [x] Toast notifications & skeleton loaders
 - [x] Mobile responsive with hamburger menu
 - [x] Rate limiting (10 req/min per IP)
-- [x] 16 unit tests — all passing
+- [x] 16 unit tests - all passing
 - [x] Custom favicon & 404 page
 - [x] Deployed on Railway
 - [ ] Firebase Firestore for scalable history
