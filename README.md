@@ -9,26 +9,26 @@
 
 ## ✨ Features
 
-- 🤖 **AI Chatbot** — Ask any coding question, get detailed explanations powered by Gemini 2.5 Flash
-- 🔐 **Secure Backend Proxy** — API key hidden server-side using Node.js/Express, never exposed to client
-- 🔑 **Firebase Authentication** — Real login/signup with email+password and Google Sign-In, password reset via email
-- 🌙 **Dark / Light Mode** — Theme toggle that persists across all pages
-- 📊 **Sorting Visualizer** — Animate Bubble, Selection, Insertion, Merge & Quick Sort with pause/resume, live stats and complexity info
-- 🧱 **Stack Playground** — Push, pop, peek with real-time animation and operation log
-- 🔄 **Queue Simulator** — Enqueue, dequeue with FIFO animation, front/rear pointers and operation log
-- 🧠 **AI Code Explainer** — Paste any code and get explanation, complexity analysis, bug detection or optimization — 4 modes powered by Gemini
-- 📚 **Tutorials Page** — Step-by-step guides with progress tracking for different skill levels
-- 📜 **Question History** — Saved server-side per user with timestamps, search and PDF export
-- 👤 **Profile Page** — Avatar upload, editable fields, DSA progress bars, profile completion tracker
-- ⚙️ **Settings** — Change password, update account info, theme toggle, notification preferences
-- 🍞 **Toast Notifications** — Smooth popup toasts replacing all browser alerts
-- 💀 **Skeleton Loaders** — Shimmer loading effect while AI generates response
-- 📱 **Responsive Design** — Mobile hamburger menu, works across all screen sizes
-- 🎬 **Page Transitions** — Smooth fade animations between pages
-- 🚫 **404 Page** — Custom not-found page with auto-redirect countdown
-- ⚡ **Rate Limiting** — 10 AI requests per minute per IP, prevents API abuse
-- 🧪 **Unit Tests** — 16 passing tests covering all API routes using Node.js built-in test runner
-- 🎨 **Custom Favicon** — Robot icon across all pages and devices
+- 🤖 **AI Chatbot** - Ask any coding question, get detailed explanations powered by Gemini 2.5 Flash
+- 🔐 **Secure Backend Proxy** - API key hidden server-side using Node.js/Express, never exposed to client
+- 🔑 **Firebase Authentication** - Real login/signup with email+password and Google Sign-In, password reset via email
+- 🌙 **Dark / Light Mode** - Theme toggle that persists across all pages
+- 📊 **Sorting Visualizer** - Animate Bubble, Selection, Insertion, Merge & Quick Sort with pause/resume, live stats and complexity info
+- 🧱 **Stack Playground** - Push, pop, peek with real-time animation and operation log
+- 🔄 **Queue Simulator** - Enqueue, dequeue with FIFO animation, front/rear pointers and operation log
+- 🧠 **AI Code Explainer** - Paste any code and get explanation, complexity analysis, bug detection or optimization - 4 modes powered by Gemini
+- 📚 **Tutorials Page** - Step-by-step guides with progress tracking for different skill levels
+- 📜 **Question History** - Saved server-side per user with timestamps, search and PDF export
+- 👤 **Profile Page** - Avatar upload, editable fields, DSA progress bars, profile completion tracker
+- ⚙️ **Settings** - Change password, update account info, theme toggle, notification preferences
+- 🍞 **Toast Notifications** - Smooth popup toasts replacing all browser alerts
+- 💀 **Skeleton Loaders** - Shimmer loading effect while AI generates response
+- 📱 **Responsive Design** - Mobile hamburger menu, works across all screen sizes
+- 🎬 **Page Transitions** - Smooth fade animations between pages
+- 🚫 **404 Page** - Custom not-found page with auto-redirect countdown
+- ⚡ **Rate Limiting** - 10 AI requests per minute per IP, prevents API abuse
+- 🧪 **Unit Tests** - 16 passing tests covering all API routes using Node.js built-in test runner
+- 🎨 **Custom Favicon** - Robot icon across all pages and devices
 
 ---
 
